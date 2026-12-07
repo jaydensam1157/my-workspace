@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "WORKFLOW",
+    "slaHours": {
+      "CRITICAL": 8,
+      "HIGH": 24,
+      "MEDIUM": 48,
+      "LOW": 72
+    },
+    "maxActiveRequestsPerUser": 1,
+    "autoCloseAfterDays": 7,
+    "archiveAfterDays": 30,
+    "escalationCheckMinutes": 5,
+    "updatedBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "name": "Priya Sharma"
+    },
+    "updatedAt": {
+      "$date": "2026-10-01T08:15:00Z"
+    },
+    "version": 1
+  }
+]

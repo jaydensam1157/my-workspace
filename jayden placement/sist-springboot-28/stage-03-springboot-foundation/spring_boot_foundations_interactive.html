@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Spring Boot Foundations — Interactive Learning Module</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--text:#172033;--muted:#64748b;--line:#dce4ef;--accent:#2563eb;--accent2:#0f766e;--code:#101827;--codeText:#e5edf8;--soft:#eaf1ff;--good:#15803d;--warn:#b45309;--shadow:0 10px 30px rgba(20,35,60,.08)}
+[data-theme="dark"]{--bg:#0d1422;--panel:#151f30;--text:#e8eef8;--muted:#a5b2c6;--line:#2a3950;--accent:#80aaff;--accent2:#5eead4;--soft:#1c2c48;--code:#080e18;--codeText:#e5edf8;--shadow:0 10px 30px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px max(20px,calc((100vw - 1200px)/2));gap:12px}
+.brand{font-weight:800;letter-spacing:-.03em}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}button:hover{border-color:var(--accent);transform:translateY(-1px)}button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.layout{max-width:1200px;margin:auto;padding:28px 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px}
+nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+nav strong{display:block;margin:0 0 10px}nav a{display:block;color:var(--muted);text-decoration:none;padding:7px 9px;border-radius:8px;font-size:14px}nav a:hover,nav a.active{background:var(--soft);color:var(--accent);font-weight:650}
+main{min-width:0}.hero{background:linear-gradient(135deg,#12316b,#2563eb 58%,#0f766e);color:white;border-radius:22px;padding:34px;box-shadow:var(--shadow);margin-bottom:24px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 14px;letter-spacing:-.04em}.hero p{max-width:760px;color:#e5edff;margin:0}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{background:#ffffff20;border:1px solid #ffffff50;border-radius:99px;padding:5px 11px;font-size:13px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:90px}h2{font-size:25px;line-height:1.25;margin:0 0 12px;letter-spacing:-.025em}h3{font-size:18px;margin:22px 0 8px}p{margin:8px 0 14px}.muted{color:var(--muted)}.lead{font-size:18px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:var(--panel)}.card h3{margin:0 0 6px}.callout{background:var(--soft);border-left:4px solid var(--accent);padding:13px 16px;border-radius:9px;margin:14px 0}.success{border-left-color:var(--good)}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:700}pre{background:var(--code);color:var(--codeText);padding:17px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.55;position:relative}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.copy{float:right;margin:8px 0 0 8px;font-size:12px;padding:5px 9px}.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}.node{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 16px;text-align:center;font-weight:700}.arrow{color:var(--accent);font-size:22px;font-weight:800}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}.tab-panel{border:1px solid var(--line);border-radius:12px;padding:16px}.quiz-q{padding:16px 0;border-bottom:1px solid var(--line)}.quiz-q:last-child{border:0}.option{display:block;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option input{margin-right:8px}.feedback{font-size:14px;margin-top:7px;color:var(--muted)}.progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.progress>span{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}.checklist label{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:flex-start}.checklist input{margin-top:6px;accent-color:var(--accent)}.checklist label.done span{text-decoration:line-through;color:var(--muted)}.badge{display:inline-block;border-radius:99px;background:var(--soft);color:var(--accent);font-size:12px;padding:3px 9px;font-weight:700}.timeline{border-left:2px solid var(--line);margin:16px 0 0 8px;padding-left:20px}.step{position:relative;padding:0 0 18px}.step:before{content:"";position:absolute;left:-27px;top:7px;width:11px;height:11px;background:var(--accent);border-radius:50%}.small{font-size:13px}.footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}.grid,.three{grid-template-columns:1fr}.hero{padding:25px}section{padding:19px}}
+@media print{header,nav,.actions,.copy,button{display:none!important}.layout{display:block;padding:0}.hero{background:#173b75!important;print-color-adjust:exact}section{box-shadow:none;break-inside:avoid}}
+</style>
+<style>
+/* ================= T.I.M.E. professional theme ================= */
+:root{--t-brand:#2B4C8C;--t-brand-700:#1E3A70;--t-brand-900:#0F2147;--t-brand-50:#F1F4FA;--t-brand-100:#E1E8F5;
+--t-ink:#0F172A;--t-body:#334155;--t-muted:#64748B;--t-line:#E2E8F0;--t-bg:#F7F9FC;--t-surface:#FFFFFF;--t-code:#0B1220;--t-gold:#E3B341;
+--tb-h:60px;--dw:280px}
+[data-theme="dark"]{--t-brand:#8FB0F0;--t-brand-700:#B9CCF5;--t-brand-50:#1A2742;--t-brand-100:#233457;--t-ink:#E8EEF8;--t-body:#C4CEDD;--t-muted:#94A3B8;--t-line:#263449;--t-bg:#0B1220;--t-surface:#111A2B;--t-code:#070C16}
+html{scroll-padding-top:calc(var(--tb-h) + 16px)}
+body{background:var(--t-bg)!important;color:var(--t-body);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,strong,th{color:var(--t-ink)}
+h2{font-size:1.375rem!important;font-weight:650;letter-spacing:-.01em;margin:0 0 10px!important}
+h3{font-size:1.0625rem!important;font-weight:600}
+p{color:var(--t-body)}
+.muted,.lead{color:var(--t-muted)!important}
+code,pre,.tree,.inlinecode{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.copy{float:none!important;display:block;width:max-content;position:relative;z-index:2;margin:0 10px -40px auto!important;top:10px}
+.copy + pre{padding-top:20px}
+::selection{background:rgba(43,76,140,.2)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--t-brand);outline-offset:2px}
+
+/* ---------- Top bar ---------- */
+.tb{position:sticky!important;top:0;z-index:60;height:var(--tb-h);display:flex!important;align-items:center;gap:14px;padding:0 20px 0 12px!important;background:var(--t-surface)!important;border-bottom:1px solid var(--t-line);box-shadow:none!important;color:var(--t-ink)}
+.tb .tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb .tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.tb .tb-brand img{width:36px;height:36px;flex:none}
+.tb .tb-brand span{display:flex;flex-direction:column;line-height:1.15}
+.tb .tb-brand b{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--t-brand)}
+.tb .tb-brand small{font-size:11px;color:var(--t-muted);font-weight:500}
+.tb .tb-sep{width:1px;height:28px;background:var(--t-line);flex:none}
+.tb .tb-title{font-size:14px;font-weight:600;color:var(--t-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tb-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.tb-btn{display:inline-flex!important;align-items:center;gap:8px;height:36px;padding:0 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:var(--t-body)!important;font:500 13.5px/1 Inter,system-ui,sans-serif!important;cursor:pointer;transform:none!important;transition:background .15s,color .15s}
+.tb-btn:hover{background:var(--t-brand-50)!important;color:var(--t-brand)!important}
+.tb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tb-btn.icon{width:38px;padding:0!important;justify-content:center}
+body.drawer-open .tb-btn.icon{background:var(--t-brand-50)!important;color:var(--t-brand)!important}
+
+/* ---------- Side drawer ---------- */
+.drawer{position:fixed!important;top:var(--tb-h)!important;left:0;bottom:auto!important;width:var(--dw)!important;max-height:none!important;height:calc(100vh - var(--tb-h))!important;height:calc(100dvh - var(--tb-h))!important;z-index:50;margin:0!important;
+ display:block!important;overflow-y:auto!important;white-space:normal!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ background:var(--t-surface)!important;border:0!important;border-right:1px solid var(--t-line)!important;border-radius:0!important;box-shadow:none!important;
+ padding:22px 14px 28px!important;transform:translateX(-100%);transition:transform .25s ease}
+body.drawer-open .drawer{transform:none}
+.drawer > b,.drawer > strong{display:block!important;font-size:11px!important;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t-muted)!important;margin:0 10px 10px!important}
+.drawer a{display:block!important;position:relative;padding:7px 10px 7px 14px!important;margin:1px 0!important;border-radius:6px!important;font-size:13.5px!important;font-weight:450;color:var(--t-body)!important;text-decoration:none;background:none!important;box-shadow:none!important}
+.drawer a:hover{background:var(--t-brand-50)!important;color:var(--t-ink)!important}
+.drawer a.active{background:var(--t-brand-50)!important;color:var(--t-brand)!important;font-weight:600!important}
+.drawer a.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--t-brand)}
+.drawer .progress{margin:4px 10px 6px!important}.drawer > small{display:block;margin:0 10px 14px;font-size:12px}
+.drawer nav{display:block!important;position:static!important;padding:0!important;border:0!important;background:none!important;max-height:none!important;box-shadow:none!important}
+.backdrop{display:none;position:fixed;inset:var(--tb-h) 0 0 0;background:rgba(15,23,42,.45);z-index:45}
+
+/* ---------- Content offset ---------- */
+.shift{transition:margin-left .25s ease}
+@media(min-width:1024px){body.drawer-open .shift{margin-left:var(--dw)!important}}
+@media(max-width:1023px){body.drawer-open .backdrop{display:block}body.drawer-open .drawer{box-shadow:0 10px 40px rgba(15,23,42,.25)!important}
+ .tb .tb-brand small,.tb .tb-sep,.tb .tb-title{display:none}.tb-btn .lbl{display:none}.tb-btn{width:38px;padding:0!important;justify-content:center}}
+.page{display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:32px clamp(16px,3vw,40px) 16px!important}
+.page > main{max-width:none;margin:0 auto!important}
+
+/* ---------- Hero band ---------- */
+.hero-band{position:relative;box-shadow:none!important;background:linear-gradient(135deg,#0F2147 0%,#1E3A70 60%,#2B4C8C 100%)!important;color:#fff;padding:44px clamp(16px,3vw,40px) 46px!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden}
+.hero-band::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.04);pointer-events:none}
+.hero-band .hero{max-width:none!important;margin:0 auto!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;position:relative;z-index:1}
+.hero-band .eyebrow{display:block;font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:var(--t-gold)!important;opacity:1!important;margin:0 0 12px}
+.hero-band h1{color:#fff!important;font-size:clamp(1.9rem,3.4vw,2.6rem)!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.02em!important;margin:0 0 14px!important}
+.hero-band p{color:#CBD5E1!important;max-width:720px;font-size:15.5px;margin:0!important}
+.hero-band .chips,.hero-band .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-band .chip,.hero-band .pill{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#E2E8F0!important;border-radius:6px!important;padding:5px 10px!important;font-size:12.5px!important;font-weight:500}
+
+/* ---------- Content cards ---------- */
+main section,.section,.intro,.step,.panel{background:var(--t-surface)!important;border:1px solid var(--t-line)!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important;padding:30px 32px!important;margin:0 0 20px!important}
+.tile,.card,.mini{background:var(--t-surface)!important;border:1px solid var(--t-line)!important;border-radius:10px!important;padding:16px 18px!important;box-shadow:none!important}
+.tile b,.card h3,.mini b{color:var(--t-ink)!important;font-weight:600}
+.callout{background:var(--t-brand-50)!important;border:0!important;border-left:3px solid var(--t-brand)!important;border-radius:0 8px 8px 0!important;color:var(--t-body)!important;padding:12px 16px!important}
+.callout.warn,.callout.warning{background:#FFF8EB!important;border-left-color:#D97706!important}
+.callout.good,.callout.success{background:#EFFAF4!important;border-left-color:#15803D!important}
+[data-theme="dark"] .callout.success{background:#10291d!important}
+table{width:100%;border:1px solid var(--t-line)!important;border-collapse:separate!important;border-spacing:0;border-radius:10px;overflow:hidden;font-size:14px!important}
+th{background:var(--t-bg)!important;font-size:11.5px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)!important}
+th,td{padding:11px 14px!important;border-bottom:1px solid var(--t-line)!important}
+tr:last-child td{border-bottom:0!important}
+pre{background:var(--t-code)!important;color:#E2E8F0!important;border:1px solid #1C2840;border-radius:10px!important;font-size:13px!important;line-height:1.6!important}
+.copy{background:rgba(255,255,255,.06)!important;color:#CBD5E1!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;font-size:12px!important;padding:4px 10px!important}
+.copy:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.codebox{border:1px solid #1C2840;border-radius:10px!important}.codebar{background:#131D31!important}
+.codebar button{background:rgba(255,255,255,.08)!important;color:#E2E8F0!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;font-weight:500!important}
+.inlinecode,p code,li code,td code,.tile code{background:var(--t-brand-50);color:var(--t-brand-700);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre code{background:none!important;color:inherit!important;padding:0!important}
+button.primary,.tab.active,.tabs button.active{background:var(--t-brand)!important;border-color:var(--t-brand)!important;color:#fff!important}
+main button{border-radius:8px!important;font-weight:500}
+.node,.flow span{background:var(--t-brand-50)!important;border:1px solid var(--t-brand-100)!important;color:var(--t-ink)!important;border-radius:8px!important;font-weight:600!important}
+.arrow,.flow i{color:var(--t-brand)!important}
+.tag,.badge{background:var(--t-brand-50)!important;color:var(--t-brand)!important;border-radius:4px!important;letter-spacing:.06em}
+.num{background:var(--t-brand)!important;color:#fff!important;border-radius:8px!important}
+.progress span,.progress>span{background:var(--t-brand)!important}
+.checklist input,.check input{accent-color:var(--t-brand)}
+
+/* ---------- Footer ---------- */
+.t-footer{display:flex!important;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left!important;background:var(--t-surface);border-top:1px solid var(--t-line);padding:20px clamp(16px,3vw,40px)!important;margin:24px 0 0!important;max-width:none!important;color:var(--t-muted);font-size:12.5px!important}
+.t-footer .f-org{display:flex;align-items:center;gap:10px;color:var(--t-ink);font-weight:600;font-size:13px}
+.t-footer .f-org img{width:30px;height:30px}
+main .t-footer{border:1px solid var(--t-line);border-radius:12px;margin:8px 0 24px!important}
+
+@media(max-width:700px){main section,.section,.intro,.step,.panel{padding:20px 18px!important}.grid,.three{grid-template-columns:1fr!important}}
+@media print{.tb,.drawer,.backdrop{display:none!important}.shift{margin-left:0!important}.hero-band{print-color-adjust:exact;-webkit-print-color-adjust:exact}main section,.section,.step{break-inside:avoid}}
+</style>
+</head>
+<body class="drawer-open">
+<header class="tb"><div class="tb-left"><button type="button" class="tb-btn icon" id="tbDrawer" aria-label="Toggle contents" title="Toggle contents" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><a class="tb-brand" href="#"><img src="data:image/png;base64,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" alt="T.I.M.E. logo"><span><b>T.I.M.E.</b><small>Triumphant Institute of Management Education</small></span></a><span class="tb-sep"></span><span class="tb-title">Spring Boot Foundations</span></div><div class="tb-actions"><button type="button" class="tb-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Dark mode</span></button><button type="button" class="tb-btn" id="tbPrint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="lbl">Print</span></button><button type="button" class="tb-btn" id="tbFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></div></header><div class="backdrop"></div>
+<section class="hero-band shift" aria-label="Introduction"><div class="hero">
+  <div class="eyebrow">Java Full Stack · Teaching module</div>
+  <h1>Understand Spring Boot<br>before building with it.</h1>
+  <p>A guided, interactive lesson covering Spring Boot, Inversion of Control, Dependency Injection, Beans, Java prerequisites, HTTP, Maven and a practical project pathway.</p>
+  <div class="pills"><span class="pill">Concepts</span><span class="pill">Code examples</span><span class="pill">Teaching sequence</span><span class="pill">Quiz & checklist</span></div>
+</div>
+</section>
+<div class="layout page shift">
+<nav class="drawer" aria-label="Course navigation">
+<strong>Learning roadmap</strong>
+<a href="#intro">1. What is Spring Boot?</a>
+<a href="#spring-vs-boot">2. Spring vs Spring Boot</a>
+<a href="#ioc">3. IoC</a>
+<a href="#bean">4. Beans & scopes</a>
+<a href="#di">5. Dependency Injection</a>
+<a href="#comparison">6. Without IoC / DI</a>
+<a href="#spring-flow">7. How Spring works</a>
+<a href="#java">8. Java prerequisites</a>
+<a href="#web">9. Web fundamentals</a>
+<a href="#maven">10. Maven</a>
+<a href="#initializr">11. Spring Initializr</a>
+<a href="#config">12. Properties & profiles</a>
+<a href="#first-api">13. First REST endpoint</a>
+<a href="#more-spring">14. More Spring concepts</a>
+<a href="#troubleshooting">15. Common errors</a>
+<a href="#plan">16. Three-day preparation</a>
+<a href="#project">17. First project</a>
+<a href="#readiness">18. Readiness checklist</a>
+<a href="#quiz">19. Knowledge check</a>
+</nav>
+<main>
+
+<section id="intro">
+<h2>1. What is Spring Boot?</h2>
+<p class="lead"><b>Spring Boot is a Java framework that simplifies building standalone, production-ready applications using the Spring Framework with minimal configuration.</b></p>
+<div class="grid three">
+ <div class="card"><h3>Auto-configuration</h3><p class="muted">Configures many application components based on dependencies and settings.</p></div>
+ <div class="card"><h3>Embedded server</h3><p class="muted">Can run with an embedded server such as Tomcat; no separate server deployment is needed for a typical app.</p></div>
+ <div class="card"><h3>Starter dependencies</h3><p class="muted">Convenient dependency bundles simplify Maven setup.</p></div>
+ <div class="card"><h3>IoC & DI</h3><p class="muted">Spring manages application objects and supplies their dependencies.</p></div>
+ <div class="card"><h3>Production features</h3><p class="muted">Actuator can expose health, metrics and operational information.</p></div>
+ <div class="card"><h3>Standalone apps</h3><p class="muted">Build and run an application using a main method and a packaged artifact.</p></div>
+</div>
+<h3>Begin with a familiar problem: who creates the objects?</h3>
+<p>Imagine a user-registration application with a controller, service and repository. The controller needs the service; the service needs the repository.</p>
+<div class="flow"><div class="node">UserController</div><span class="arrow">→</span><div class="node">UserService</div><span class="arrow">→</span><div class="node">UserRepository</div></div>
+<div class="callout">Teaching question: Who creates these objects, connects them and manages their lifecycle? This question leads to IoC and DI.</div>
+</section>
+
+<section id="spring-vs-boot">
+<h2>2. Spring Framework vs Spring Boot</h2>
+<p class="lead">Spring Boot is not a replacement for Spring. It is an opinionated way to build Spring applications quickly, with sensible defaults you can override.</p>
+<table><thead><tr><th>Area</th><th>Spring Framework (on its own)</th><th>Spring Boot</th></tr></thead><tbody>
+<tr><td>Core</td><td>IoC container, DI, Spring MVC, data access, transactions</td><td>Uses the same Spring Framework underneath</td></tr>
+<tr><td>Configuration</td><td>You configure infrastructure beans (DispatcherServlet, view resolvers, data sources …) yourself</td><td>Auto-configuration creates sensible defaults based on the classpath and properties</td></tr>
+<tr><td>Dependencies</td><td>Choose each library and a compatible version manually</td><td>Starters (e.g. <code>spring-boot-starter-web</code>) with managed, tested versions</td></tr>
+<tr><td>Server</td><td>Traditionally packaged as a WAR and deployed to an external server</td><td>Embedded server (Tomcat by default); run with <code>java -jar</code></td></tr>
+<tr><td>Production features</td><td>Add health checks, metrics and externalised config yourself</td><td>Actuator, profiles and externalised configuration built in</td></tr>
+</tbody></table>
+<div class="grid">
+ <div class="card"><h3>What stays the same</h3><p class="muted">Beans, IoC, DI, <code>@Component</code>, <code>@Service</code>, <code>@RestController</code>, the ApplicationContext — everything students learn about Spring applies to Spring Boot.</p></div>
+ <div class="card"><h3>What Boot adds</h3><p class="muted">Auto-configuration, starters, an embedded server, <code>application.properties</code> conventions and production-ready features.</p></div>
+</div>
+<pre><code>@SpringBootApplication            // configuration + auto-configuration + component scanning
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args); // starts context + embedded Tomcat
+    }
+}</code></pre>
+<div class="callout"><b>Version note:</b> Spring Boot 3.x is built on Spring Framework 6, requires <b>Java 17+</b> and uses the <code>jakarta.*</code> package namespace (for example <code>jakarta.validation</code>) instead of the older <code>javax.*</code>.</div>
+</section>
+
+<section id="ioc">
+<h2>3. IoC — Inversion of Control</h2>
+<p><b>IoC means Inversion of Control.</b> In a typical Spring application, the framework takes responsibility for creating, configuring and managing application objects instead of each class manually creating all its collaborators.</p>
+<div class="grid">
+ <div class="card"><h3>Without IoC</h3><p class="muted">Application code decides when and how to create objects.</p><pre><code>UserRepository repo = new UserRepository();
+UserService service = new UserService(repo);
+UserController controller =
+    new UserController(service);</code></pre></div>
+ <div class="card"><h3>With IoC</h3><p class="muted">Spring's container manages registered components and their relationships.</p><pre><code>@Repository
+class UserRepository { }
+
+@Service
+class UserService { }
+
+@RestController
+class UserController { }</code></pre><p class="small muted">Spring discovers and manages these components when component scanning is configured.</p></div>
+</div>
+<h3>Analogy for students</h3>
+<p>Think of a college. If every faculty member individually arranges their own classroom resources, each person manages everything. If a central administration manages resources and provides them when needed, control has shifted to a central manager. The administration is an analogy for the IoC container.</p>
+<div class="callout"><b>Remember:</b> IoC is a design principle. It is not a special Java keyword or annotation.</div>
+</section>
+
+<section id="bean">
+<h2>4. What is a Spring Bean?</h2>
+<p>A <b>Spring Bean</b> is an object that is instantiated, assembled and managed by the Spring IoC container.</p>
+<pre><code>@Component
+public class PaymentService {
+    public void pay() {
+        System.out.println("Payment processed");
+    }
+}</code></pre>
+<p>Spring can discover this class through component scanning, create an instance and register it in the application context.</p>
+<table><thead><tr><th>Annotation</th><th>Typical purpose</th></tr></thead><tbody>
+<tr><td><code>@Component</code></td><td>General-purpose component</td></tr>
+<tr><td><code>@Service</code></td><td>Business logic layer</td></tr>
+<tr><td><code>@Repository</code></td><td>Data access layer; also supports persistence exception translation</td></tr>
+<tr><td><code>@Controller</code></td><td>Spring MVC controller</td></tr>
+<tr><td><code>@RestController</code></td><td>REST controller; combines controller and response-body behavior</td></tr>
+<tr><td><code>@Configuration</code></td><td>Declares configuration, commonly including bean definitions</td></tr>
+</tbody></table>
+<div class="callout">Default scope is usually <code>singleton</code>: one shared bean instance per bean definition per Spring container. Other scopes are available.</div>
+
+<h3>Bean / Object Lifecycle</h3>
+<p>A Spring bean passes through a managed lifecycle. The exact callbacks available depend on the bean and configuration, but the usual high-level sequence is:</p>
+<div class="timeline">
+ <div class="step"><b>1. Bean definition is discovered</b><p class="muted">Spring finds the component through scanning or a <code>@Bean</code> method and registers its bean definition.</p></div>
+ <div class="step"><b>2. Bean is instantiated</b><p class="muted">Spring creates the object, commonly by calling its constructor.</p></div>
+ <div class="step"><b>3. Dependencies are injected</b><p class="muted">Constructor, setter or field dependencies are resolved and supplied.</p></div>
+ <div class="step"><b>4. Initialization callbacks run</b><p class="muted">Spring performs initialization processing. Common options include <code>@PostConstruct</code>, <code>InitializingBean.afterPropertiesSet()</code> and a configured init method.</p></div>
+ <div class="step"><b>5. Bean is ready for use</b><p class="muted">The application can use the fully initialized bean. A singleton bean is typically shared by the container.</p></div>
+ <div class="step"><b>6. Container shuts down</b><p class="muted">For beans with destruction callbacks, Spring invokes cleanup such as <code>@PreDestroy</code>, <code>DisposableBean.destroy()</code> or a configured destroy method.</p></div>
+</div>
+<pre><code>@Component
+public class ReportService {
+
+    @PostConstruct
+    public void initialize() {
+        System.out.println("ReportService initialized");
+    }
+
+    public void generate() {
+        System.out.println("Generating report");
+    }
+
+    @PreDestroy
+    public void cleanup() {
+        System.out.println("Cleaning up ReportService");
+    }
+}</code></pre>
+<div class="callout">Important: destruction callbacks are generally managed for singleton beans when the application context closes. Spring does not manage the complete destruction lifecycle of prototype-scoped beans after handing them to the caller. In modern Spring Boot projects, <code>@PostConstruct</code> and <code>@PreDestroy</code> come from <code>jakarta.annotation</code>.</div>
+
+<h3>Bean scopes</h3>
+<p>A scope decides how many instances of a bean Spring creates and how long each lives.</p>
+<table><thead><tr><th>Scope</th><th>Instances</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><code>singleton</code> (default)</td><td>One shared instance per container</td><td>Controllers, services, repositories</td></tr>
+<tr><td><code>prototype</code></td><td>New instance every time it is requested from the container</td><td>Stateful helper objects</td></tr>
+<tr><td><code>request</code></td><td>One per HTTP request (web apps)</td><td>Request-specific data</td></tr>
+<tr><td><code>session</code></td><td>One per HTTP session (web apps)</td><td>User session data</td></tr>
+</tbody></table>
+<pre><code>@Component
+@Scope("prototype")
+public class ReportBuilder { }</code></pre>
+<div class="callout"><b>Important:</b> because a singleton service is shared by every request, do not store per-user or per-request data in its fields. Keep services stateless and pass data through method parameters.</div>
+</section>
+
+<section id="di">
+<h2>5. DI — Dependency Injection</h2>
+<p><b>Dependency Injection means a class receives the objects it depends on from an external source</b> rather than constructing those dependencies itself.</p>
+<h3>Without DI: the class creates its own dependency</h3>
+<pre><code>class UserService {
+    public void register() {
+        System.out.println("Registering user");
+    }
+}
+
+class UserController {
+    private UserService service = new UserService();
+
+    public void register() {
+        service.register();
+    }
+}</code></pre>
+<p class="muted">The controller is directly responsible for choosing and constructing the service implementation. This can increase coupling and make substitution and testing harder.</p>
+<h3>With DI: Spring supplies the dependency</h3>
+<pre><code>@Service
+public class UserService {
+    public void register() {
+        System.out.println("Registering user");
+    }
+}
+
+@RestController
+public class UserController {
+    private final UserService service;
+
+    public UserController(UserService service) {
+        this.service = service;
+    }
+
+    // Endpoints can call service.register()
+}</code></pre>
+<div class="callout success"><b>Constructor injection is generally preferred.</b> Dependencies are explicit, can be stored in <code>final</code> fields and are straightforward to provide in tests.</div>
+<h3>Three common injection styles</h3>
+<table><thead><tr><th>Type</th><th>How it works</th><th>Guidance</th></tr></thead><tbody>
+<tr><td>Constructor</td><td>Dependency passed to constructor</td><td>Preferred for required dependencies</td></tr>
+<tr><td>Setter</td><td>Dependency provided through a setter method</td><td>Useful for optional or changeable dependencies</td></tr>
+<tr><td>Field</td><td>Spring injects directly into a field, often with <code>@Autowired</code></td><td>Generally avoid in application code; less explicit and harder to unit test directly</td></tr>
+</tbody></table>
+<pre><code>// Setter injection
+@Autowired
+public void setService(UserService service) {
+    this.service = service;
+}
+
+// Field injection (generally not the preferred style)
+@Autowired
+private UserService service;</code></pre>
+<h3>What if there are multiple implementations?</h3>
+<p>Program to an interface, then use <code>@Primary</code> or <code>@Qualifier</code> to tell Spring which implementation to inject.</p>
+<pre><code>public interface UserService {
+    void register();
+}
+
+@Service("normal")
+class NormalUserService implements UserService {
+    public void register() { }
+}
+
+@Service("premium")
+class PremiumUserService implements UserService {
+    public void register() { }
+}
+
+@RestController
+class UserController {
+    private final UserService service;
+
+    UserController(@Qualifier("premium") UserService service) {
+        this.service = service;
+    }
+}</code></pre>
+</section>
+
+<section id="comparison">
+<h2>6. What happens without IoC and DI?</h2>
+<table><thead><tr><th>Manual object management</th><th>Spring IoC / DI</th></tr></thead><tbody>
+<tr><td>Code creates dependencies using <code>new</code></td><td>Container creates and supplies managed dependencies</td></tr>
+<tr><td>Classes choose concrete dependencies directly</td><td>Dependencies can be wired through interfaces</td></tr>
+<tr><td>Object lifecycle is managed by application code</td><td>Container manages bean lifecycle callbacks and scopes</td></tr>
+<tr><td>Substitution may require code changes</td><td>Implementations can be changed through configuration or qualifiers</td></tr>
+<tr><td>Tests may need real collaborators</td><td>Dependencies can be replaced with test doubles</td></tr>
+</tbody></table>
+<div class="callout"><b>Important nuance:</b> Java applications work perfectly well without Spring. IoC and DI are not mandatory for Java. They become valuable as an application grows and has many collaborating components.</div>
+<h3>IoC vs DI — don't confuse them</h3>
+<div class="grid">
+ <div class="card"><h3>IoC</h3><p>The broader principle: transfer some control over object creation and management to a framework or container.</p></div>
+ <div class="card"><h3>DI</h3><p>A technique for achieving IoC: provide an object's dependencies from outside that object.</p></div>
+</div>
+</section>
+
+<section id="spring-flow">
+<h2>7. How these concepts work together</h2>
+<div class="timeline">
+ <div class="step"><b>Application starts</b><p class="muted">Spring Boot initializes the application context.</p></div>
+ <div class="step"><b>Component scanning</b><p class="muted">Spring discovers eligible components in the configured scan packages.</p></div>
+ <div class="step"><b>Bean definitions and creation</b><p class="muted">Spring registers bean definitions and creates instances as required by the context and their scope.</p></div>
+ <div class="step"><b>Dependency injection</b><p class="muted">Spring resolves and supplies dependencies, for example injecting UserService into UserController.</p></div>
+ <div class="step"><b>Application runs</b><p class="muted">A request reaches the controller, which calls the service, which calls the repository.</p></div>
+</div>
+<h3>ApplicationContext</h3>
+<p><code>ApplicationContext</code> is a central Spring container interface. It manages beans and provides features such as dependency resolution, events and resource access.</p>
+<h3>Spring Boot request workflow: Controller to Database</h3>
+<p>When a client sends a request to a Spring Boot REST API, it travels through several layers. Each layer has a separate responsibility.</p>
+<div class="flow"><div class="node">Client<br><small>Browser / Postman</small></div><span class="arrow">→</span><div class="node">DispatcherServlet<br><small>Front controller</small></div><span class="arrow">→</span><div class="node">Controller</div><span class="arrow">→</span><div class="node">Service</div><span class="arrow">→</span><div class="node">Repository</div><span class="arrow">→</span><div class="node">Database</div></div>
+<div class="timeline">
+ <div class="step"><b>1. Client sends an HTTP request</b><p class="muted">The client sends a method, URL, headers and possibly a JSON request body. Example: <code>POST /api/users</code>.</p></div>
+ <div class="step"><b>2. Embedded server receives the request</b><p class="muted">The embedded server, commonly Tomcat in a Spring MVC application, accepts the HTTP request and passes it into the web application.</p></div>
+ <div class="step"><b>3. DispatcherServlet receives and routes it</b><p class="muted"><code>DispatcherServlet</code> is Spring MVC's front controller. It consults handler mappings to find the controller method that matches the request path and HTTP method.</p></div>
+ <div class="step"><b>4. Controller handles the request</b><p class="muted">The selected method in a <code>@RestController</code> receives the request. Spring MVC binds path variables, query parameters and request-body data to method arguments.</p></div>
+ <div class="step"><b>5. Request data is converted and validated</b><p class="muted">For JSON, an HTTP message converter (commonly Jackson when configured) converts the body into a DTO. If the parameter uses <code>@Valid</code>, its validation constraints are checked before the method proceeds.</p></div>
+ <div class="step"><b>6. Controller calls the Service</b><p class="muted">The controller delegates business work to an injected service. It should coordinate the HTTP interaction rather than contain the main business rules.</p></div>
+ <div class="step"><b>7. Service applies business logic</b><p class="muted">The service checks rules such as duplicate email, prepares data and calls the repository. It may coordinate multiple repositories or other services.</p></div>
+ <div class="step"><b>8. Repository accesses the data source</b><p class="muted">The repository performs data operations. With Spring Data, repository interfaces can be implemented by Spring. In the introductory ArrayList version, the repository instead reads and writes in-memory Java objects.</p></div>
+ <div class="step"><b>9. Database operation happens</b><p class="muted">For a database-backed project, the persistence technology (for example Spring Data JPA/Hibernate with JDBC, or Spring Data MongoDB with its driver) translates the repository operation into database commands and communicates with the database.</p></div>
+ <div class="step"><b>10. Result travels back to the client</b><p class="muted">The repository returns data to the service; the service returns a result to the controller. Spring MVC uses an HTTP message converter to serialize the response object, commonly as JSON, and sends the HTTP status and response body to the client.</p></div>
+</div>
+
+<h3>Where DTO, Mapper, Config and Exception handling fit</h3>
+<p class="muted">These are supporting parts of the application architecture. They do not all form extra steps in the Controller → Service → Repository sequence.</p>
+
+<div class="card">
+ <span class="badge">Application startup</span>
+ <h4>Configuration and Spring-managed objects</h4>
+ <div class="flow">
+  <div class="node">Spring Boot application starts</div><span class="arrow">→</span>
+  <div class="node">Config classes are processed</div><span class="arrow">→</span>
+  <div class="node">Beans are created and dependencies injected</div>
+ </div>
+ <p class="muted">Classes annotated with <code>@Configuration</code> define application configuration. Methods annotated with <code>@Bean</code> register objects in the Spring container. Component scanning discovers components such as controllers, services and repositories. This setup happens during application startup; a configuration class is not normally called as a step for every HTTP request.</p>
+</div>
+
+<h4>Runtime request and response flow</h4>
+<div class="flow">
+ <div class="node">Client</div><span class="arrow">→</span>
+ <div class="node">DispatcherServlet</div><span class="arrow">→</span>
+ <div class="node">Controller</div><span class="arrow">→</span>
+ <div class="node">Service</div><span class="arrow">→</span>
+ <div class="node">Repository</div><span class="arrow">→</span>
+ <div class="node">Database</div>
+</div>
+<div class="grid">
+ <div class="card">
+  <h4>1. DTO — API data boundary</h4>
+  <p class="muted"><b>Request DTO:</b> receives the data sent by the client. The controller accepts it, often with <code>@RequestBody</code> and <code>@Valid</code>.</p>
+  <p class="muted"><b>Response DTO:</b> carries the selected data returned to the client. It helps avoid exposing the persistence entity directly.</p>
+  <p class="muted"><b>Example:</b> <code>CreateUserRequest</code> and <code>UserResponse</code>.</p>
+ </div>
+ <div class="card">
+  <h4>2. Mapper — converts object types</h4>
+  <p class="muted">Converts a request DTO into an entity before saving, and converts an entity into a response DTO before returning data to the client.</p>
+  <p class="muted">A mapper is commonly called from the service layer. It may be written manually or generated with a mapping library. The exact placement can vary by project architecture.</p>
+  <p class="muted"><b>Example:</b> <code>UserMapper.toEntity(request)</code> and <code>UserMapper.toResponse(user)</code>.</p>
+ </div>
+ <div class="card">
+  <h4>3. Config — application setup</h4>
+  <p class="muted">Defines or customizes application-wide infrastructure and settings, such as security, CORS, Swagger/OpenAPI, password encoding, or application-specific beans.</p>
+  <p class="muted">Configuration contributes to application startup and the Spring context. It is not another business-logic layer between Controller and Service.</p>
+  <p class="muted"><b>Common annotations:</b> <code>@Configuration</code>, <code>@Bean</code>.</p>
+ </div>
+ <div class="card">
+  <h4>4. Exception handling — cross-cutting concern</h4>
+  <p class="muted">An exception can occur in the controller, service, mapper or repository. It is not a normal next step in the request flow.</p>
+  <p class="muted">A centralized handler, commonly using <code>@RestControllerAdvice</code> and <code>@ExceptionHandler</code>, converts applicable exceptions into consistent HTTP error responses.</p>
+  <p class="muted"><b>Example:</b> a duplicate email can cause a service exception; the global handler can return an appropriate status and error body.</p>
+ </div>
+</div>
+
+<div class="card">
+ <h4>Complete flow with DTO and Mapper</h4>
+ <div class="flow">
+  <div class="node">Client sends JSON</div><span class="arrow">→</span>
+  <div class="node">Controller receives Request DTO</div><span class="arrow">→</span>
+  <div class="node">Validation with @Valid</div><span class="arrow">→</span>
+  <div class="node">Service applies business rules</div><span class="arrow">→</span>
+  <div class="node">Mapper: DTO → Entity</div><span class="arrow">→</span>
+  <div class="node">Repository saves Entity</div><span class="arrow">→</span>
+  <div class="node">Database</div>
+ </div>
+ <p class="muted"><b>Response path:</b> Database → Repository → Service → Mapper (Entity → Response DTO) → Controller → JSON response to Client.</p>
+ <p class="muted"><b>Exception path:</b> If an applicable error occurs in any processing layer, it can be handled centrally by <code>@RestControllerAdvice</code> and returned as an error response.</p>
+</div>
+
+<div class="note">
+ <b>Teaching distinction:</b> DTO describes data exchanged through the API; Entity represents persisted application data; Mapper converts between object types; Config prepares the application; Exception handling standardizes error responses. Only Controller → Service → Repository is the main business request path.
+</div>
+
+<h3>Two storage versions in the User Registration project</h3>
+<div class="grid">
+ <div class="card"><span class="badge">Phase 1 · In-memory</span><h3>ArrayList repository</h3><div class="flow"><div class="node">Controller</div><span class="arrow">→</span><div class="node">Service</div><span class="arrow">→</span><div class="node">Repository</div><span class="arrow">→</span><div class="node">ArrayList</div></div><p class="muted small">No database or SQL is involved. Data is held in application memory and is lost when the application stops.</p></div>
+ <div class="card"><span class="badge">Phase 2 · Persistence</span><h3>Database repository</h3><div class="flow"><div class="node">Controller</div><span class="arrow">→</span><div class="node">Service</div><span class="arrow">→</span><div class="node">Repository</div><span class="arrow">→</span><div class="node">DB</div></div><p class="muted small">Repository operations use a persistence framework and database driver. Data is stored beyond the application's runtime.</p></div>
+</div>
+<div class="callout success"><b>Core teaching message:</b> Controller → Service → Repository is the application-layer flow. The repository is the boundary to the data source. The database is not called directly by the controller or service.</div>
+</section>
+
+<section id="java">
+<h2>8. Java prerequisites</h2>
+<p class="lead">Students do not need to relearn all of Java. Prioritize the language features that appear repeatedly in Spring Boot code.</p>
+<table><thead><tr><th>Concept</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Classes and objects</td><td>Spring-managed components are Java objects</td></tr>
+<tr><td>Constructors and <code>this</code></td><td>Constructor-based dependency injection</td></tr>
+<tr><td>Interfaces and implementations</td><td>Loose coupling and replaceable implementations</td></tr>
+<tr><td>Encapsulation and access modifiers</td><td>Controlled access to application state</td></tr>
+<tr><td><code>final</code></td><td>Immutable dependency references</td></tr>
+<tr><td>Collections: List, Map, ArrayList</td><td>Represent and process data</td></tr>
+<tr><td>Generics</td><td>Typed collections and responses such as <code>List&lt;User&gt;</code></td></tr>
+<tr><td>Exception handling</td><td>Application and API error handling</td></tr>
+<tr><td>Annotations</td><td>Metadata used by Spring and other frameworks</td></tr>
+<tr><td>Enums</td><td>Fixed values such as status and role</td></tr>
+<tr><td>Optional and Streams</td><td>Modern Java data handling patterns</td></tr>
+<tr><td>Composition and polymorphism</td><td>Building collaborating, extensible components</td></tr>
+</tbody></table>
+<div class="callout">Teaching priority: interfaces, constructors, collections, exception handling and annotations. These will appear immediately in the first project.</div>
+</section>
+
+<section id="web">
+<h2>9. Web fundamentals before REST APIs</h2>
+<p>A backend API receives an HTTP request from a client, processes it and sends an HTTP response. JSON is a common data format for the request and response body.</p>
+<div class="flow"><div class="node">Frontend / Client</div><span class="arrow">HTTP request →</span><div class="node">Spring Boot API</div><span class="arrow">→ HTTP response</span><div class="node">Client</div></div>
+<table><thead><tr><th>Method</th><th>Typical purpose</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td>Retrieve a resource</td></tr><tr><td><code>POST</code></td><td>Create a resource or trigger processing</td></tr><tr><td><code>PUT</code></td><td>Replace a resource representation</td></tr><tr><td><code>PATCH</code></td><td>Partially update a resource</td></tr><tr><td><code>DELETE</code></td><td>Delete a resource</td></tr>
+</tbody></table>
+<h3>Request example</h3>
+<pre><code>POST /api/users
+Content-Type: application/json
+
+{
+  "name": "Arun",
+  "email": "arun@example.com"
+}</code></pre>
+<h3>Response example</h3>
+<pre><code>HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": 101,
+  "name": "Arun",
+  "email": "arun@example.com"
+}</code></pre>
+<table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>200</td><td>OK — request succeeded</td></tr><tr><td>201</td><td>Created — resource created</td></tr><tr><td>204</td><td>No Content — succeeded with no response body</td></tr><tr><td>400</td><td>Bad Request — invalid request</td></tr><tr><td>401</td><td>Unauthorized — authentication required or invalid</td></tr><tr><td>403</td><td>Forbidden — not permitted</td></tr><tr><td>404</td><td>Not Found</td></tr><tr><td>500</td><td>Internal Server Error</td></tr></tbody></table>
+<p><b>Also teach:</b> client/server, URL, headers, request body, path variables, query parameters, JSON and REST resource design. These ideas make annotations such as <code>@GetMapping</code>, <code>@PathVariable</code>, <code>@RequestParam</code> and <code>@RequestBody</code> meaningful.</p>
+</section>
+
+<section id="maven">
+<h2>10. Maven fundamentals</h2>
+<p>Maven is a build and dependency-management tool. It downloads libraries, compiles source code, runs tests and packages an application.</p>
+<h3>Understand the pom.xml</h3>
+<pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+<p>This dependency adds the common web application stack to the project. Maven resolves the required libraries from repositories.</p>
+<table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>mvn clean</code></td><td>Remove previous build output</td></tr>
+<tr><td><code>mvn compile</code></td><td>Compile main source code</td></tr>
+<tr><td><code>mvn test</code></td><td>Run tests</td></tr>
+<tr><td><code>mvn package</code></td><td>Build a distributable package</td></tr>
+<tr><td><code>mvn install</code></td><td>Install artifact in local Maven repository</td></tr>
+</tbody></table>
+<p>Also explain dependency vs plugin, Maven repositories, JAR files and the Maven Wrapper (<code>mvnw</code> / <code>mvnw.cmd</code>).</p>
+<div class="callout">The Maven Wrapper lets a project invoke its configured Maven version without requiring students to install Maven globally, provided the wrapper files are included and executable where required.</div>
+</section>
+
+<section id="initializr">
+<h2>11. Spring Initializr and project structure</h2>
+<p>Spring Initializr generates a ready-to-run project skeleton. Use it at <code>start.spring.io</code> or through the “New Spring Boot project” wizard in IntelliJ IDEA, VS Code or Eclipse/STS.</p>
+<div class="timeline">
+ <div class="step"><b>1. Project and language</b><p class="muted">Choose <b>Maven</b> and <b>Java</b>.</p></div>
+ <div class="step"><b>2. Spring Boot version</b><p class="muted">Pick the latest stable release. Avoid <code>SNAPSHOT</code> and milestone (<code>M</code>/<code>RC</code>) versions for teaching.</p></div>
+ <div class="step"><b>3. Project metadata</b><p class="muted">Group <code>com.example</code>, Artifact <code>user-registration</code>, Packaging <b>Jar</b>, Java <b>17</b> or <b>21</b>. The group plus artifact becomes the base package.</p></div>
+ <div class="step"><b>4. Dependencies</b><p class="muted">Start with <b>Spring Web</b> and <b>Validation</b>. Optional: <b>Spring Boot DevTools</b> for automatic restarts.</p></div>
+ <div class="step"><b>5. Generate and open</b><p class="muted">Download the ZIP, extract it, open the folder (the one containing <code>pom.xml</code>) in the IDE and let Maven download dependencies.</p></div>
+</div>
+<h3>Generated folder structure</h3>
+<pre><code>user-registration/
+├── pom.xml                         # dependencies, Java version, plugins
+├── mvnw / mvnw.cmd                 # Maven Wrapper (no global Maven needed)
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/userregistration/
+│   │   │   └── UserRegistrationApplication.java   # @SpringBootApplication main class
+│   │   └── resources/
+│   │       ├── application.properties             # configuration
+│   │       ├── static/                            # static files (HTML, CSS, JS)
+│   │       └── templates/                         # server-side templates (if used)
+│   └── test/java/com/example/userregistration/
+│       └── UserRegistrationApplicationTests.java  # context-load test
+└── target/                         # build output (created by Maven; do not edit)</code></pre>
+<h3>Where should new classes go?</h3>
+<pre><code>com.example.userregistration
+├── UserRegistrationApplication.java
+├── controller/   UserController
+├── service/      UserService
+├── repository/   UserRepository
+├── model/        User
+├── dto/          CreateUserRequest, UserResponse
+├── config/       AppConfig
+└── exception/    UserNotFoundException, GlobalExceptionHandler</code></pre>
+<div class="callout success"><b>Rule:</b> keep every package <em>below</em> the main application package so component scanning discovers them automatically.</div>
+</section>
+
+<section id="config">
+<h2>12. application.properties, profiles and configuration values</h2>
+<p>Spring Boot reads settings from <code>src/main/resources/application.properties</code> (or <code>application.yml</code>). Configuration lives outside the Java code, so the same build can run with different settings.</p>
+<div class="grid">
+<div class="card"><h3>application.properties</h3>
+<pre><code>spring.application.name=user-registration
+server.port=8081
+logging.level.com.example=DEBUG
+
+# custom application values
+app.registration.max-users=100
+app.registration.welcome-message=Welcome to T.I.M.E.</code></pre></div>
+<div class="card"><h3>application.yml (same settings)</h3>
+<pre><code>spring:
+  application:
+    name: user-registration
+server:
+  port: 8081
+app:
+  registration:
+    max-users: 100
+    welcome-message: Welcome to T.I.M.E.</code></pre></div>
+</div>
+<h3>Reading values in code</h3>
+<pre><code>// Option 1: a single value
+@Service
+public class WelcomeService {
+    private final String message;
+    public WelcomeService(@Value("${app.registration.welcome-message}") String message) {
+        this.message = message;
+    }
+}
+
+// Option 2: a typed group of values (recommended for several related settings)
+@ConfigurationProperties(prefix = "app.registration")
+public record RegistrationProperties(int maxUsers, String welcomeMessage) {}
+
+@SpringBootApplication
+@ConfigurationPropertiesScan          // registers @ConfigurationProperties classes
+public class UserRegistrationApplication { ... }</code></pre>
+<h3>Profiles</h3>
+<p>Profiles let you keep environment-specific settings in separate files such as <code>application-dev.properties</code> and <code>application-prod.properties</code>.</p>
+<table><thead><tr><th>How to activate</th><th>Example</th></tr></thead><tbody>
+<tr><td>In application.properties</td><td><code>spring.profiles.active=dev</code></td></tr>
+<tr><td>Command-line argument</td><td><code>java -jar app.jar --spring.profiles.active=prod</code></td></tr>
+<tr><td>Environment variable</td><td><code>SPRING_PROFILES_ACTIVE=prod</code></td></tr>
+<tr><td>Override any property</td><td><code>java -jar app.jar --server.port=9090</code></td></tr>
+</tbody></table>
+<div class="callout"><b>Precedence (simplified):</b> command-line arguments override environment variables, which override profile-specific files, which override <code>application.properties</code>. Never commit real passwords or secret keys to these files.</div>
+</section>
+
+<section id="first-api">
+<h2>13. Your first REST endpoint: build, run and test</h2>
+<p>This is the smallest complete Spring Boot web feature. Create it inside the <code>controller</code> package of a project generated with the <b>Spring Web</b> dependency.</p>
+<pre><code>package com.example.userregistration.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api")
+public class HelloController {
+
+    public record Greeting(String message) {}
+
+    // GET http://localhost:8080/api/hello
+    @GetMapping("/hello")
+    public Greeting hello() {
+        return new Greeting("Hello from Spring Boot");
+    }
+
+    // GET http://localhost:8080/api/greet/Arun?lang=ta
+    @GetMapping("/greet/{name}")
+    public Greeting greet(@PathVariable String name,
+                          @RequestParam(defaultValue = "en") String lang) {
+        String text = lang.equals("ta") ? "Vanakkam, " + name : "Hello, " + name;
+        return new Greeting(text);
+    }
+
+    // POST http://localhost:8080/api/echo  with JSON body {"message":"Hi"}
+    @PostMapping("/echo")
+    public ResponseEntity&lt;Greeting&gt; echo(@RequestBody Greeting request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(request);
+    }
+}</code></pre>
+<div class="grid">
+<div class="card"><h3>Run the application</h3>
+<pre><code># macOS / Linux
+./mvnw spring-boot:run
+
+# Windows
+mvnw.cmd spring-boot:run
+
+# or build a JAR and run it
+./mvnw clean package
+java -jar target/user-registration-0.0.1-SNAPSHOT.jar</code></pre><p class="muted small">Or run the main class directly from the IDE.</p></div>
+<div class="card"><h3>Look for these log lines</h3>
+<pre><code>Tomcat started on port 8080 (http) with context path '/'
+Started UserRegistrationApplication in 1.9 seconds</code></pre><p class="muted small">If they appear, the application context and the embedded server are running.</p></div>
+</div>
+<h3>Test the endpoints</h3>
+<pre><code>curl http://localhost:8080/api/hello
+# {"message":"Hello from Spring Boot"}
+
+curl "http://localhost:8080/api/greet/Arun?lang=ta"
+# {"message":"Vanakkam, Arun"}
+
+curl -X POST http://localhost:8080/api/echo \
+     -H "Content-Type: application/json" \
+     -d '{"message":"Hi"}'
+# HTTP 201 Created  {"message":"Hi"}</code></pre>
+<div class="callout success">GET endpoints can be opened directly in a browser. Use Postman, the IDE HTTP client or <code>curl</code> for POST, PUT and DELETE requests.</div>
+</section>
+
+<section id="more-spring">
+<h2>14. More Spring concepts to introduce</h2>
+<table><thead><tr><th>Concept</th><th>Student-level explanation</th></tr></thead><tbody>
+<tr><td>Component scanning</td><td>Finds annotated components in scan packages</td></tr>
+<tr><td>Bean lifecycle</td><td>Bean instantiation, dependency population, initialization and destruction callbacks</td></tr>
+<tr><td>Auto-configuration</td><td>Configures components based on classpath, properties and conditions</td></tr>
+<tr><td>Embedded server</td><td>Runs the web app with a server such as Tomcat</td></tr>
+<tr><td><code>@SpringBootApplication</code></td><td>Convenience annotation combining configuration, auto-configuration and component scanning</td></tr>
+<tr><td><code>@Bean</code></td><td>Declares a bean from a method in a configuration class</td></tr>
+</tbody></table>
+
+<h3>Annotation reference — grouped by purpose</h3>
+<p class="muted">An annotation is metadata. Spring, Spring MVC, Jakarta Validation or another library reads that metadata and applies the relevant behavior. It is not a Java keyword; students should understand what behavior each annotation requests.</p>
+<div class="callout"><b>Teaching approach:</b> For every annotation, explain where it is placed, what the framework does with it, and what changes if it is removed.</div>
+
+<h3>A. Spring Boot application annotations</h3>
+<div class="card">
+ <h3><code>@SpringBootApplication</code></h3>
+ <p>Usually placed on the main application class. It combines three annotations:</p>
+ <ul>
+  <li><code>@Configuration</code> — marks the class as a source of bean definitions.</li>
+  <li><code>@EnableAutoConfiguration</code> — asks Spring Boot to configure the application based on dependencies, properties and conditions.</li>
+  <li><code>@ComponentScan</code> — scans for Spring-managed components in the configured package scope.</li>
+ </ul>
+ <pre><code>@SpringBootApplication
+public class UserRegistrationApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(
+            UserRegistrationApplication.class, args
+        );
+    }
+}</code></pre>
+ <p class="small muted">Place the main class in a parent package above the controller, service and other application packages so component scanning can discover them by default.</p>
+</div>
+
+<h3>B. REST API and request-mapping annotations</h3>
+<table><thead><tr><th>Annotation</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>@RestController</code></td><td>Declares a REST controller. Combines <code>@Controller</code> and <code>@ResponseBody</code>; handler return values are written to the HTTP response body, commonly as JSON.</td></tr>
+<tr><td><code>@RequestMapping</code></td><td>Maps requests to a common or specific path. Often used at class level for a shared base path.</td></tr>
+<tr><td><code>@GetMapping</code></td><td>Maps HTTP GET requests, commonly used to retrieve resources.</td></tr>
+<tr><td><code>@PostMapping</code></td><td>Maps HTTP POST requests, commonly used to create resources.</td></tr>
+<tr><td><code>@PutMapping</code></td><td>Maps HTTP PUT requests, commonly used to replace/update a resource.</td></tr>
+<tr><td><code>@DeleteMapping</code></td><td>Maps HTTP DELETE requests, commonly used to delete a resource.</td></tr>
+<tr><td><code>@RequestBody</code></td><td>Deserializes the incoming request body, such as JSON, into a Java object.</td></tr>
+<tr><td><code>@PathVariable</code></td><td>Reads a value from the URL path, such as the ID in <code>/api/users/101</code>.</td></tr>
+</tbody></table>
+<pre><code>@RestController
+@RequestMapping("/api/users")
+public class UserController {
+
+    @PostMapping("/register")
+    public ResponseEntity&lt;UserResponse&gt; register(
+            @Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.ok(userService.register(request));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;UserResponse&gt; getUser(
+            @PathVariable Long id) {
+        return ResponseEntity.ok(userService.getUserById(id));
+    }
+}</code></pre>
+<div class="callout">The class-level path <code>/api/users</code> and method-level path <code>/register</code> combine to form <code>POST /api/users/register</code>.</div>
+
+<h3>C. Dependency injection and configuration annotations</h3>
+<table><thead><tr><th>Annotation</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>@Service</code></td><td>Marks a service-layer component that contains business logic. Spring registers it as a bean through component scanning.</td></tr>
+<tr><td><code>@Repository</code></td><td>Marks a data-access component; it is also eligible for persistence exception translation.</td></tr>
+<tr><td><code>@Configuration</code></td><td>Marks a configuration class that can declare beans and other configuration.</td></tr>
+<tr><td><code>@Bean</code></td><td>Placed on a method; the returned object is registered as a Spring bean.</td></tr>
+<tr><td><code>@Autowired</code></td><td>Requests dependency injection. It is not required on a class's only constructor; Spring uses that constructor automatically.</td></tr>
+</tbody></table>
+<pre><code>@Service
+public class UserService {
+    // business logic
+}
+
+@Configuration
+public class PasswordConfig {
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+
+@RestController
+public class UserController {
+    private final UserService userService;
+
+    // With one constructor, @Autowired is optional
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+}</code></pre>
+<p class="small muted">Constructor injection is the recommended default for required dependencies. <code>@Bean</code> is useful when registering/configuring an object whose class you do not annotate yourself, such as a third-party library class.</p>
+
+<h3>D. Validation annotations</h3>
+<p>Place validation constraints on request DTO fields. Use <code>@Valid</code> on the controller parameter to trigger validation when the request is bound.</p>
+<table><thead><tr><th>Annotation</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>@NotNull</code></td><td>Value must not be null.</td></tr>
+<tr><td><code>@NotBlank</code></td><td>String must not be null and must contain at least one non-whitespace character.</td></tr>
+<tr><td><code>@NotEmpty</code></td><td>Value must not be null or empty; whitespace-only strings are still non-empty.</td></tr>
+<tr><td><code>@Email</code></td><td>Checks whether a string resembles an email address; it does not prove the address exists.</td></tr>
+<tr><td><code>@Size</code></td><td>Checks minimum and/or maximum size or length.</td></tr>
+<tr><td><code>@Min</code> / <code>@Max</code></td><td>Checks minimum or maximum numeric value.</td></tr>
+<tr><td><code>@Pattern</code></td><td>Checks a string against a regular expression.</td></tr>
+<tr><td><code>@Valid</code></td><td>Triggers validation of the request object and its declared constraints.</td></tr>
+</tbody></table>
+<pre><code>public class RegisterRequest {
+
+    @NotBlank(message = "First name is required")
+    private String firstName;
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Enter a valid email")
+    private String email;
+
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, message = "Password must contain at least 8 characters")
+    private String password;
+}
+
+// In the controller:
+@PostMapping("/register")
+public ResponseEntity&lt;UserResponse&gt; register(
+        @Valid @RequestBody RegisterRequest request) {
+    return ResponseEntity.ok(userService.register(request));
+}</code></pre>
+<div class="callout">Important: <code>@Valid</code> triggers the constraints; the validation annotations define the rules. Include the appropriate validation starter/provider in the project. Without a validation trigger such as <code>@Valid</code>, these DTO constraints are not automatically checked by this controller parameter.</div>
+
+<h3>E. Exception-handling annotations</h3>
+<table><thead><tr><th>Annotation</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>@RestControllerAdvice</code></td><td>Provides centralized exception handling across REST controllers, with response-body behavior.</td></tr>
+<tr><td><code>@ExceptionHandler</code></td><td>Maps a particular exception type to a handler method.</td></tr>
+</tbody></table>
+<pre><code>@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(DuplicateEmailException.class)
+    public ResponseEntity&lt;String&gt; handleDuplicateEmail(
+            DuplicateEmailException exception) {
+        return ResponseEntity.badRequest()
+                .body(exception.getMessage());
+    }
+}</code></pre>
+<p>Other examples that can be handled centrally include resource-not-found exceptions and validation exceptions such as <code>MethodArgumentNotValidException</code>.</p>
+
+<h3>F. Swagger / OpenAPI annotations</h3>
+<p>When the project includes Springdoc OpenAPI, these annotations add API documentation.</p>
+<table><thead><tr><th>Annotation</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>@OpenAPIDefinition</code></td><td>Defines API-level documentation metadata.</td></tr>
+<tr><td><code>@Info</code></td><td>Provides API title, description and version.</td></tr>
+<tr><td><code>@Tag</code></td><td>Groups related API operations.</td></tr>
+<tr><td><code>@Operation</code></td><td>Describes an individual API operation.</td></tr>
+</tbody></table>
+<p class="small muted">With the relevant Springdoc dependency, Swagger UI is commonly available at <code>http://localhost:8080/swagger-ui/index.html</code>.</p>
+
+<h3>Java annotations vs framework annotations</h3>
+<table><thead><tr><th>Annotation</th><th>Origin</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>@Override</code></td><td>Java</td><td>Indicates that a method overrides a method from a superclass or interface.</td></tr>
+<tr><td><code>@SpringBootApplication</code></td><td>Spring Boot</td><td>Configures application startup behavior.</td></tr>
+<tr><td><code>@RestController</code></td><td>Spring MVC</td><td>Declares a REST controller.</td></tr>
+<tr><td><code>@Service</code></td><td>Spring</td><td>Declares a service component.</td></tr>
+<tr><td><code>@Bean</code></td><td>Spring</td><td>Registers a method's returned object in the container.</td></tr>
+<tr><td><code>@Valid</code>, <code>@NotBlank</code></td><td>Jakarta Validation</td><td>Triggers and declares validation rules.</td></tr>
+</tbody></table>
+
+<h3>How annotations work together in User Registration</h3>
+<div class="timeline">
+ <div class="step"><b>1. Application startup</b><p class="muted"><code>@SpringBootApplication</code> starts the application, enables auto-configuration and component scanning.</p></div>
+ <div class="step"><b>2. Controller receives the request</b><p class="muted"><code>@RestController</code>, <code>@RequestMapping</code> and <code>@PostMapping</code> route the HTTP request. <code>@RequestBody</code> binds JSON to the request DTO.</p></div>
+ <div class="step"><b>3. Request validation</b><p class="muted"><code>@Valid</code> triggers rules such as <code>@NotBlank</code>, <code>@Email</code> and <code>@Size</code>.</p></div>
+ <div class="step"><b>4. Business logic</b><p class="muted">The controller calls a Spring-managed <code>@Service</code> bean through constructor injection.</p></div>
+ <div class="step"><b>5. Response or error</b><p class="muted">The controller returns an HTTP response. Applicable exceptions can be handled centrally by <code>@RestControllerAdvice</code> and <code>@ExceptionHandler</code>.</p></div>
+ <div class="step"><b>6. API documentation</b><p class="muted">OpenAPI annotations describe endpoints for generated documentation when the OpenAPI library is included.</p></div>
+</div>
+
+<h3>Recommended teaching order for annotations</h3>
+<ol>
+<li><code>@SpringBootApplication</code></li>
+<li><code>@RestController</code> and <code>@RequestMapping</code></li>
+<li><code>@GetMapping</code>, <code>@PostMapping</code>, <code>@PutMapping</code>, <code>@DeleteMapping</code></li>
+<li><code>@RequestBody</code> and <code>@PathVariable</code></li>
+<li><code>@Service</code> and constructor injection</li>
+<li><code>@Valid</code> and validation annotations</li>
+<li><code>@RestControllerAdvice</code> and <code>@ExceptionHandler</code></li>
+<li><code>@Configuration</code> and <code>@Bean</code></li>
+<li>Swagger / OpenAPI annotations</li>
+</ol>
+<div class="callout success"><b>Key teaching point:</b> Do not ask students to memorize annotation names. Ask them: where is it used, what behavior does it request, and what would happen if it were removed?</div>
+
+<h3>Topics to postpone until after basic CRUD</h3>
+<table><thead><tr><th>Topic</th><th>Suggested point to learn</th></tr></thead><tbody>
+<tr><td>Spring Security and JWT</td><td>After basic REST API and CRUD</td></tr>
+<tr><td>Spring Data JPA / MongoDB</td><td>When introducing database persistence</td></tr>
+<tr><td>Validation and global exception handling</td><td>After basic request/response flow</td></tr>
+<tr><td>AOP, microservices and Spring Cloud</td><td>Advanced Spring topics</td></tr>
+<tr><td>Docker, Redis and caching</td><td>After students can build and run the application</td></tr>
+</tbody></table>
+</section>
+
+<section id="troubleshooting">
+<h2>15. Common beginner errors and how to fix them</h2>
+<p class="lead">Most early Spring Boot problems fall into a small set of patterns. Read the log from the bottom upwards and look for the last <code>Caused by:</code> line.</p>
+<table><thead><tr><th>Symptom / message</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>Web server failed to start. Port 8080 was already in use.</code></td><td>Another application (often a previous run) is using the port</td><td>Stop the old process, or set <code>server.port=8081</code></td></tr>
+<tr><td>Whitelabel Error Page — <b>404</b></td><td>Wrong URL or HTTP method, or the controller is outside the scanned package</td><td>Check the mapping path and method; keep the controller below the main package</td></tr>
+<tr><td><code>Parameter 0 of constructor … required a bean of type '…' that could not be found</code></td><td>Class not annotated (<code>@Service</code>, <code>@Repository</code> …) or not scanned</td><td>Add the stereotype annotation and check the package location</td></tr>
+<tr><td><code>expected single matching bean but found 2</code></td><td>Two beans implement the same interface</td><td>Mark one <code>@Primary</code> or use <code>@Qualifier</code></td></tr>
+<tr><td><code>The dependencies of some of the beans form a cycle</code></td><td>A depends on B and B depends on A</td><td>Redesign responsibilities; extract a third component</td></tr>
+<tr><td><b>415</b> Unsupported Media Type</td><td>JSON request sent without <code>Content-Type: application/json</code></td><td>Add the header in Postman/curl</td></tr>
+<tr><td><b>400</b> Bad Request</td><td>Malformed JSON, wrong types, or a failed <code>@Valid</code> constraint</td><td>Read the error body and correct the request</td></tr>
+<tr><td><b>405</b> Method Not Allowed</td><td>URL exists but not for this HTTP method</td><td>Use the method declared by the mapping (e.g. POST vs GET)</td></tr>
+<tr><td><code>release version 21 not supported</code> / <code>invalid target release</code></td><td>Maven is running with an older JDK than the project needs</td><td>Check <code>mvn -v</code>, set <code>JAVA_HOME</code> and the IDE JDK</td></tr>
+<tr><td>Red imports / “cannot resolve symbol” in the IDE</td><td>Maven dependencies not downloaded or project not imported as Maven</td><td>Reload the Maven project; run <code>./mvnw clean install</code></td></tr>
+</tbody></table>
+<div class="callout"><b>Teaching tip:</b> deliberately cause two or three of these errors in class (change the port, remove <code>@Service</code>, move a controller out of the package) so students recognise the messages later.</div>
+</section>
+
+<section id="plan">
+<h2>16. Recommended three-day preparation plan</h2>
+<div class="grid">
+ <div class="card"><span class="badge">Day 1 · Core Java</span><h3>Java concepts for Spring</h3><ul><li>OOP revision</li><li>Interfaces and abstraction</li><li>Constructors and dependencies</li><li>Collections and Generics</li><li>Exception handling</li><li>Annotations introduction</li></ul><b>Practical:</b><p class="muted">Build User, UserService and UserRepository using Core Java and manual object creation.</p></div>
+ <div class="card"><span class="badge">Day 2 · Spring fundamentals</span><h3>How Spring works</h3><ul><li>Spring Framework vs Spring Boot</li><li>IoC and DI</li><li>Beans and ApplicationContext</li><li>Component scanning</li><li>Bean lifecycle</li><li>Auto-configuration</li></ul><b>Practical:</b><p class="muted">Create and inject beans in a small Spring application.</p></div>
+ <div class="card"><span class="badge">Day 3 · Web and tools</span><h3>Prepare for backend development</h3><ul><li>HTTP and REST</li><li>Request and response</li><li>JSON and status codes</li><li>Maven and pom.xml</li><li>Spring Initializr</li><li>Project structure</li></ul><b>Practical:</b><p class="muted">Create a Spring Boot project and run the first REST endpoint.</p></div>
+</div>
+</section>
+
+<section id="project">
+<h2>17. First project: User Registration with ArrayList</h2>
+<p class="lead">Start with in-memory storage. This lets students focus on Spring architecture before database complexity is introduced.</p>
+<div class="timeline">
+ <div class="step"><b>Stage 1 — Core Java version</b><p class="muted">Create User, UserService and UserRepository with manual object creation using <code>new</code>.</p></div>
+ <div class="step"><b>Stage 2 — Spring IoC and DI</b><p class="muted">Register classes as Spring beans and inject dependencies using constructors.</p></div>
+ <div class="step"><b>Stage 3 — REST CRUD</b><p class="muted">Create endpoints with <code>@RestController</code>, GET, POST, PUT and DELETE mappings.</p></div>
+ <div class="step"><b>Stage 4 — Layered architecture</b><p class="muted">Separate Controller → Service → Repository. Keep ArrayList inside the repository.</p></div>
+ <div class="step"><b>Stage 5 — Validation and errors</b><p class="muted">Introduce DTOs, validation annotations and global exception handling.</p></div>
+ <div class="step"><b>Stage 6 — Database integration</b><p class="muted">Replace ArrayList storage with MongoDB using Spring Data MongoDB.</p></div>
+ <div class="step"><b>Stage 7 — API documentation</b><p class="muted">Add Swagger/OpenAPI and test endpoints using Postman.</p></div>
+</div>
+<div class="callout success"><b>Teaching strategy:</b> Build the same application first with Core Java and then with Spring Boot. Students can see exactly what Spring takes over.</div>
+</section>
+
+<section id="readiness">
+<h2>18. Spring Boot readiness checklist</h2>
+<p class="muted">Mark each concept when you can explain it and demonstrate it without copying blindly.</p>
+<div class="progress"><span id="checkProgress"></span></div>
+<p id="checkCount" class="small muted">0 of 18 completed</p>
+<div class="checklist" id="checklist">
+<label><input type="checkbox"><span>I can create classes and objects using Java.</span></label>
+<label><input type="checkbox"><span>I understand constructors and the <code>this</code> keyword.</span></label>
+<label><input type="checkbox"><span>I understand interfaces and implementation classes.</span></label>
+<label><input type="checkbox"><span>I understand encapsulation and abstraction.</span></label>
+<label><input type="checkbox"><span>I can work with ArrayList, List and Map.</span></label>
+<label><input type="checkbox"><span>I understand exception handling.</span></label>
+<label><input type="checkbox"><span>I understand Java annotations at a basic level.</span></label>
+<label><input type="checkbox"><span>I can explain IoC, DI and Spring Beans.</span></label>
+<label><input type="checkbox"><span>I understand HTTP methods and REST APIs.</span></label>
+<label><input type="checkbox"><span>I can read and write JSON.</span></label>
+<label><input type="checkbox"><span>I understand Maven and pom.xml.</span></label>
+<label><input type="checkbox"><span>I can run a Java application using Maven.</span></label>
+<label><input type="checkbox"><span>I can explain the difference between Spring Framework and Spring Boot.</span></label>
+<label><input type="checkbox"><span>I can explain singleton and prototype bean scopes.</span></label>
+<label><input type="checkbox"><span>I can generate a project with Spring Initializr and explain its folder structure.</span></label>
+<label><input type="checkbox"><span>I can change the port and read custom values from application.properties.</span></label>
+<label><input type="checkbox"><span>I can build, run and test a simple REST endpoint.</span></label>
+<label><input type="checkbox"><span>I can diagnose common errors such as port conflicts and missing beans.</span></label>
+</div>
+</section>
+
+<section id="quiz">
+<h2>19. Knowledge check</h2>
+<p class="muted">Select one answer for each question, then submit to see explanations.</p>
+<div id="quizArea"></div>
+<div class="actions"><button class="primary" id="submitQuiz">Submit answers</button><button id="resetQuiz">Reset quiz</button></div>
+<div id="quizResult" class="callout" style="display:none" aria-live="polite"></div>
+</section>
+<div class="t-footer"><div class="f-org"><img src="data:image/png;base64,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" alt="">Triumphant Institute of Management Education Pvt. Ltd.</div><div>Spring Boot Foundations · Interactive teaching material · Use the navigation to revisit each topic. · © 2026 T.I.M.E.</div></div>
+</main>
+</div>
+<script>
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';themeBtn.querySelector('.lbl').textContent=dark?'Light mode':'Dark mode';});
+document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy code';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy code',1200)}catch(e){b.textContent='Select code to copy'}});pre.parentNode.insertBefore(b,pre);});
+const checks=[...document.querySelectorAll('#checklist input')];
+function updateChecks(){const n=checks.filter(c=>c.checked).length;document.getElementById('checkProgress').style.width=(n/checks.length*100)+'%';document.getElementById('checkCount').textContent=`${n} of ${checks.length} completed`;checks.forEach(c=>c.parentElement.classList.toggle('done',c.checked))}
+checks.forEach(c=>c.addEventListener('change',updateChecks));
+const quiz=[
+{q:'Who creates and manages Spring Beans?',o:['JVM only','Spring IoC Container','Maven','The browser'],a:1,e:'The Spring IoC container creates, configures and manages beans.'},
+{q:'What is a Spring Bean?',o:['A Java package','An object managed by Spring','A database table','An API endpoint'],a:1,e:'A bean is an object managed by the Spring IoC container.'},
+{q:'What does Dependency Injection do?',o:['Indexes a database','Provides required dependencies from outside a class','Compiles Java code','Creates HTML pages'],a:1,e:'DI supplies dependencies instead of making a class construct them itself.'},
+{q:'Which injection approach is generally recommended?',o:['Field injection','Constructor injection','Static injection','Manual injection'],a:1,e:'Constructor injection makes required dependencies explicit and supports final fields.'},
+{q:'Are IoC and DI exactly the same?',o:['Yes','No. DI is one technique used to implement IoC','IoC is a Java keyword','They are unrelated'],a:1,e:'IoC is the broader principle; DI is one way to achieve it.'},
+{q:'Which HTTP method is typically used to retrieve a resource?',o:['POST','GET','DELETE','PATCH'],a:1,e:'GET is used to retrieve a resource.'},
+{q:'What is the role of Maven?',o:['Render a web page','Manage dependencies and build the project','Act as a database','Replace Java'],a:1,e:'Maven manages dependencies and provides a standardized build lifecycle.'},
+{q:'Which annotation commonly marks a service-layer component?',o:['@Service','@PathVariable','@RequestBody','@Override'],a:0,e:'@Service is a specialization of @Component used for service-layer beans.'},
+{q:'How is Spring Boot related to the Spring Framework?',o:['It replaces Spring completely','It builds on Spring and adds auto-configuration, starters and an embedded server','It is a database','It is unrelated'],a:1,e:'Spring Boot uses the Spring Framework underneath and adds conventions and defaults.'},
+{q:'What is the default scope of a Spring bean?',o:['prototype','request','singleton','session'],a:2,e:'By default Spring creates one shared (singleton) instance per bean definition.'},
+{q:'How do you run the application on port 8081?',o:['Rename the main class','Set server.port=8081 in application.properties','Add @Port(8081)','Edit pom.xml artifactId'],a:1,e:'server.port controls the embedded server port.'},
+{q:'Which command starts a Spring Boot app using the Maven Wrapper?',o:['./mvnw spring-boot:run','java -compile','mvn deploy-server','spring start'],a:0,e:'The spring-boot:run goal compiles and starts the application.'},
+{q:'A POST with a JSON body returns 415 Unsupported Media Type. What is the likely cause?',o:['Wrong port','Missing Content-Type: application/json header','Missing @Service','Database is down'],a:1,e:'Without the JSON content type, Spring cannot pick the JSON message converter.'},
+{q:'A controller in a package outside the main application package returns 404. Why?',o:['Controllers must be in the default package','Component scanning did not discover it','GET is not supported','Tomcat is not installed'],a:1,e:'Keep components under the @SpringBootApplication package so they are scanned.'}
+];
+const quizArea=document.getElementById('quizArea');
+function renderQuiz(){quizArea.innerHTML='';quiz.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz-q';d.innerHTML=`<b>${i+1}. ${q.q}</b>`;q.o.forEach((opt,j)=>{const label=document.createElement('label');label.className='option';label.innerHTML=`<input type="radio" name="q${i}" value="${j}"> ${opt}`;d.appendChild(label)});const f=document.createElement('div');f.className='feedback';f.id='feedback'+i;d.appendChild(f);quizArea.appendChild(d)})}
+renderQuiz();
+document.getElementById('submitQuiz').addEventListener('click',()=>{let score=0,answered=0;quiz.forEach((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);const f=document.getElementById('feedback'+i);if(selected){answered++;if(Number(selected.value)===q.a)score++;}f.textContent=(selected&&Number(selected.value)===q.a?'Correct. ':'Review. ')+q.e;});const r=document.getElementById('quizResult');r.style.display='block';r.innerHTML=`<b>Score: ${score} / ${quiz.length}</b><br>You answered ${answered} of ${quiz.length} questions. Review the explanations above.`;});
+document.getElementById('resetQuiz').addEventListener('click',()=>{document.querySelectorAll('#quizArea input').forEach(i=>i.checked=false);document.querySelectorAll('.feedback').forEach(f=>f.textContent='');document.getElementById('quizResult').style.display='none'});
+const links=[...document.querySelectorAll('nav a')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('main section').forEach(s=>observer.observe(s));
+</script>
+<script>
+(()=>{const b=document.body,t=document.getElementById('tbDrawer'),bd=document.querySelector('.backdrop'),mq=matchMedia('(max-width:1023px)');
+const set=o=>{b.classList.toggle('drawer-open',o);t.setAttribute('aria-expanded',String(o))};
+set(!mq.matches);
+t.addEventListener('click',()=>set(!b.classList.contains('drawer-open')));
+bd.addEventListener('click',()=>set(false));
+mq.addEventListener('change',e=>set(!e.matches));
+document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(mq.matches)set(false)}));
+const fs=document.getElementById('tbFull');
+fs.addEventListener('click',async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){}});
+document.addEventListener('fullscreenchange',()=>{fs.querySelector('.lbl').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.getElementById('tbPrint').addEventListener('click',()=>window.print());
+})();
+</script>
+</body>
+</html>

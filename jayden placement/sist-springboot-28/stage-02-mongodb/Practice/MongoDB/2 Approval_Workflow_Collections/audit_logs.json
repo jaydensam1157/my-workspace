@@ -1,0 +1,1349 @@
+[
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60001"
+    },
+    "action": "USER_REGISTERED",
+    "actor": {
+      "userId": null,
+      "email": null,
+      "role": "SYSTEM"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f001",
+    "details": {
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN",
+      "source": "admin seed from environment"
+    },
+    "at": {
+      "$date": "2026-10-01T08:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60002"
+    },
+    "action": "CONFIG_UPDATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "CONFIG",
+    "entityId": "WORKFLOW",
+    "details": {
+      "before": {
+        "slaHours": {
+          "CRITICAL": 4,
+          "HIGH": 24,
+          "MEDIUM": 48,
+          "LOW": 72
+        }
+      },
+      "after": {
+        "slaHours": {
+          "CRITICAL": 8,
+          "HIGH": 24,
+          "MEDIUM": 48,
+          "LOW": 72
+        }
+      }
+    },
+    "at": {
+      "$date": "2026-10-01T08:15:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60003"
+    },
+    "action": "USER_REGISTERED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "email": "ravi.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f002",
+    "details": {
+      "email": "ravi.reviewer@approvalflow.test",
+      "role": "USER"
+    },
+    "at": {
+      "$date": "2026-10-01T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60004"
+    },
+    "action": "USER_REGISTERED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "email": "meena.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f003",
+    "details": {
+      "email": "meena.reviewer@approvalflow.test",
+      "role": "USER"
+    },
+    "at": {
+      "$date": "2026-10-01T09:10:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60005"
+    },
+    "action": "USER_ROLE_CHANGED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f002",
+    "details": {
+      "before": {
+        "role": "USER"
+      },
+      "after": {
+        "role": "REVIEWER"
+      }
+    },
+    "at": {
+      "$date": "2026-10-01T09:30:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60006"
+    },
+    "action": "USER_ROLE_CHANGED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f003",
+    "details": {
+      "before": {
+        "role": "USER"
+      },
+      "after": {
+        "role": "REVIEWER"
+      }
+    },
+    "at": {
+      "$date": "2026-10-01T09:40:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60007"
+    },
+    "action": "USER_REGISTERED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f004",
+    "details": {
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "at": {
+      "$date": "2026-10-02T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60008"
+    },
+    "action": "USER_REGISTERED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f005",
+    "details": {
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "at": {
+      "$date": "2026-10-02T10:30:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60009"
+    },
+    "action": "USER_REGISTERED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f006",
+    "details": {
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "at": {
+      "$date": "2026-10-03T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6000a"
+    },
+    "action": "USER_REGISTERED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f007"
+      },
+      "email": "suresh@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f007",
+    "details": {
+      "email": "suresh@approvalflow.test",
+      "role": "USER"
+    },
+    "at": {
+      "$date": "2026-10-03T11:30:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6000b"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000001",
+    "details": {
+      "requestNo": "REQ-2026-000001"
+    },
+    "at": {
+      "$date": "2026-10-05T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6000c"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000001",
+    "details": {
+      "requestNo": "REQ-2026-000001",
+      "assignedReviewer": "Ravi Kumar",
+      "slaDueAt": {
+        "$date": "2026-10-07T09:20:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-10-05T09:20:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6000d"
+    },
+    "action": "REQUEST_APPROVED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "email": "ravi.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000001",
+    "details": {
+      "requestNo": "REQ-2026-000001",
+      "reason": "Budget available in Q4"
+    },
+    "at": {
+      "$date": "2026-10-06T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6000e"
+    },
+    "action": "LOGIN_SUCCESS",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f007"
+      },
+      "email": "suresh@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f007",
+    "details": {},
+    "at": {
+      "$date": "2026-10-08T09:55:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6000f"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f007"
+      },
+      "email": "suresh@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000011",
+    "details": {
+      "requestNo": "REQ-2026-000011"
+    },
+    "at": {
+      "$date": "2026-10-08T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60010"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f007"
+      },
+      "email": "suresh@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000011",
+    "details": {
+      "requestNo": "REQ-2026-000011",
+      "assignedReviewer": "Ravi Kumar",
+      "slaDueAt": {
+        "$date": "2026-10-11T10:05:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-10-08T10:05:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60011"
+    },
+    "action": "REQUEST_REJECTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "email": "ravi.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000011",
+    "details": {
+      "requestNo": "REQ-2026-000011",
+      "reason": "Personal devices are not covered by the policy"
+    },
+    "at": {
+      "$date": "2026-10-09T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60012"
+    },
+    "action": "REQUEST_CLOSED",
+    "actor": {
+      "userId": null,
+      "email": null,
+      "role": "SYSTEM"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000001",
+    "details": {
+      "requestNo": "REQ-2026-000001"
+    },
+    "at": {
+      "$date": "2026-10-13T11:05:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60013"
+    },
+    "action": "REQUEST_CLOSED",
+    "actor": {
+      "userId": null,
+      "email": null,
+      "role": "SYSTEM"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000011",
+    "details": {
+      "requestNo": "REQ-2026-000011"
+    },
+    "at": {
+      "$date": "2026-10-16T09:05:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60014"
+    },
+    "action": "USER_STATUS_CHANGED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "USER",
+    "entityId": "6744b0a1f1a2b3c4d5e6f007",
+    "details": {
+      "before": {
+        "active": true
+      },
+      "after": {
+        "active": false
+      },
+      "reason": "Left the organisation"
+    },
+    "at": {
+      "$date": "2026-10-20T12:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60015"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000002",
+    "details": {
+      "requestNo": "REQ-2026-000002"
+    },
+    "at": {
+      "$date": "2026-10-20T14:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60016"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000002",
+    "details": {
+      "requestNo": "REQ-2026-000002",
+      "assignedReviewer": "Meena Iyer",
+      "slaDueAt": {
+        "$date": "2026-10-23T14:10:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-10-20T14:10:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60017"
+    },
+    "action": "REQUEST_REJECTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "email": "meena.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000002",
+    "details": {
+      "requestNo": "REQ-2026-000002",
+      "reason": "Travel freeze until January; please resubmit next quarter"
+    },
+    "at": {
+      "$date": "2026-10-21T16:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60018"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000013",
+    "details": {
+      "requestNo": "REQ-2026-000013"
+    },
+    "at": {
+      "$date": "2026-10-25T13:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60019"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000013",
+    "details": {
+      "requestNo": "REQ-2026-000013",
+      "assignedReviewer": "Ravi Kumar",
+      "slaDueAt": {
+        "$date": "2026-10-28T13:10:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-10-25T13:10:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6001a"
+    },
+    "action": "REQUEST_REJECTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "email": "ravi.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000013",
+    "details": {
+      "requestNo": "REQ-2026-000013",
+      "reason": "Use the spare monitors available with the IT desk"
+    },
+    "at": {
+      "$date": "2026-10-27T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6001b"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000008",
+    "details": {
+      "requestNo": "REQ-2026-000008"
+    },
+    "at": {
+      "$date": "2026-11-02T08:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6001c"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000008",
+    "details": {
+      "requestNo": "REQ-2026-000008",
+      "assignedReviewer": "Ravi Kumar",
+      "slaDueAt": {
+        "$date": "2026-11-03T08:30:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-11-02T08:30:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6001d"
+    },
+    "action": "LOGIN_FAILED",
+    "actor": {
+      "userId": null,
+      "email": "suresh@approvalflow.test",
+      "role": null
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f007",
+    "details": {
+      "reason": "ACCOUNT_INACTIVE"
+    },
+    "at": {
+      "$date": "2026-11-02T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6001e"
+    },
+    "action": "REQUEST_ESCALATED",
+    "actor": {
+      "userId": null,
+      "email": null,
+      "role": "SYSTEM"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000008",
+    "details": {
+      "requestNo": "REQ-2026-000008"
+    },
+    "at": {
+      "$date": "2026-11-03T08:35:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6001f"
+    },
+    "action": "REQUEST_APPROVED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000008",
+    "details": {
+      "requestNo": "REQ-2026-000008",
+      "reason": "Escalation override: payment is time critical"
+    },
+    "at": {
+      "$date": "2026-11-03T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60020"
+    },
+    "action": "REQUEST_CLOSED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000008",
+    "details": {
+      "requestNo": "REQ-2026-000008"
+    },
+    "at": {
+      "$date": "2026-11-04T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60021"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000012",
+    "details": {
+      "requestNo": "REQ-2026-000012"
+    },
+    "at": {
+      "$date": "2026-11-05T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60022"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000012",
+    "details": {
+      "requestNo": "REQ-2026-000012",
+      "assignedReviewer": "Meena Iyer",
+      "slaDueAt": {
+        "$date": "2026-11-06T09:05:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-11-05T09:05:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60023"
+    },
+    "action": "REQUEST_APPROVED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "email": "meena.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000012",
+    "details": {
+      "requestNo": "REQ-2026-000012"
+    },
+    "at": {
+      "$date": "2026-11-05T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60024"
+    },
+    "action": "REQUEST_CLOSED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000012",
+    "details": {
+      "requestNo": "REQ-2026-000012"
+    },
+    "at": {
+      "$date": "2026-11-06T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60025"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000006",
+    "details": {
+      "requestNo": "REQ-2026-000006"
+    },
+    "at": {
+      "$date": "2026-11-10T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60026"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000006",
+    "details": {
+      "requestNo": "REQ-2026-000006",
+      "assignedReviewer": "Meena Iyer",
+      "slaDueAt": {
+        "$date": "2026-11-12T10:15:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-11-10T10:15:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60027"
+    },
+    "action": "REQUEST_APPROVED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "email": "meena.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000006",
+    "details": {
+      "requestNo": "REQ-2026-000006",
+      "reason": "Approved within the events budget"
+    },
+    "at": {
+      "$date": "2026-11-11T12:30:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60028"
+    },
+    "action": "REQUEST_ARCHIVED",
+    "actor": {
+      "userId": null,
+      "email": null,
+      "role": "SYSTEM"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000001",
+    "details": {
+      "requestNo": "REQ-2026-000001"
+    },
+    "at": {
+      "$date": "2026-11-12T11:10:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60029"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000007",
+    "details": {
+      "requestNo": "REQ-2026-000007"
+    },
+    "at": {
+      "$date": "2026-11-15T09:40:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6002a"
+    },
+    "action": "REQUEST_DELETED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000007",
+    "details": {
+      "requestNo": "REQ-2026-000007"
+    },
+    "at": {
+      "$date": "2026-11-15T09:45:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6002b"
+    },
+    "action": "LOGIN_SUCCESS",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f005",
+    "details": {},
+    "at": {
+      "$date": "2026-11-26T07:45:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6002c"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000005",
+    "details": {
+      "requestNo": "REQ-2026-000005"
+    },
+    "at": {
+      "$date": "2026-11-26T07:50:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6002d"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "email": "karthik@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000005",
+    "details": {
+      "requestNo": "REQ-2026-000005",
+      "assignedReviewer": "Meena Iyer",
+      "slaDueAt": {
+        "$date": "2026-11-26T16:00:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-11-26T08:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6002e"
+    },
+    "action": "REQUEST_ESCALATED",
+    "actor": {
+      "userId": null,
+      "email": null,
+      "role": "SYSTEM"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000005",
+    "details": {
+      "requestNo": "REQ-2026-000005"
+    },
+    "at": {
+      "$date": "2026-11-26T16:05:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6002f"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000003",
+    "details": {
+      "requestNo": "REQ-2026-000003"
+    },
+    "at": {
+      "$date": "2026-11-27T09:30:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60030"
+    },
+    "action": "LOGIN_FAILED",
+    "actor": {
+      "userId": null,
+      "email": "unknown@approvalflow.test",
+      "role": null
+    },
+    "entityType": "AUTH",
+    "entityId": null,
+    "details": {
+      "reason": "BAD_CREDENTIALS"
+    },
+    "at": {
+      "$date": "2026-11-27T22:14:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60031"
+    },
+    "action": "LOGIN_SUCCESS",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "email": "ravi.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f002",
+    "details": {},
+    "at": {
+      "$date": "2026-11-28T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60032"
+    },
+    "action": "LOGIN_SUCCESS",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f004",
+    "details": {},
+    "at": {
+      "$date": "2026-11-28T09:55:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60033"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000003",
+    "details": {
+      "requestNo": "REQ-2026-000003",
+      "assignedReviewer": "Ravi Kumar",
+      "slaDueAt": {
+        "$date": "2026-11-30T10:00:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-11-28T10:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60034"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000004",
+    "details": {
+      "requestNo": "REQ-2026-000004"
+    },
+    "at": {
+      "$date": "2026-11-28T15:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60035"
+    },
+    "action": "REQUEST_UPDATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000004",
+    "details": {
+      "requestNo": "REQ-2026-000004",
+      "changedFields": [
+        "title",
+        "priority"
+      ]
+    },
+    "at": {
+      "$date": "2026-11-28T15:20:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60036"
+    },
+    "action": "REQUEST_UPDATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "email": "asha@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000004",
+    "details": {
+      "requestNo": "REQ-2026-000004",
+      "changedFields": [
+        "description"
+      ]
+    },
+    "at": {
+      "$date": "2026-11-28T15:40:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60037"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000009",
+    "details": {
+      "requestNo": "REQ-2026-000009"
+    },
+    "at": {
+      "$date": "2026-11-28T16:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60038"
+    },
+    "action": "LOGIN_SUCCESS",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f001"
+      },
+      "email": "admin@approvalflow.test",
+      "role": "ADMIN"
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f001",
+    "details": {},
+    "at": {
+      "$date": "2026-11-29T08:30:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e60039"
+    },
+    "action": "LOGIN_SUCCESS",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f006",
+    "details": {},
+    "at": {
+      "$date": "2026-11-29T08:55:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6003a"
+    },
+    "action": "REQUEST_SUBMITTED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000009",
+    "details": {
+      "requestNo": "REQ-2026-000009",
+      "assignedReviewer": "Meena Iyer",
+      "slaDueAt": {
+        "$date": "2026-11-30T09:00:00Z"
+      }
+    },
+    "at": {
+      "$date": "2026-11-29T09:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6003b"
+    },
+    "action": "LOGIN_SUCCESS",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "email": "meena.reviewer@approvalflow.test",
+      "role": "REVIEWER"
+    },
+    "entityType": "AUTH",
+    "entityId": "6744b0a1f1a2b3c4d5e6f003",
+    "details": {},
+    "at": {
+      "$date": "2026-11-29T09:15:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6003c"
+    },
+    "action": "REQUEST_CREATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000010",
+    "details": {
+      "requestNo": "REQ-2026-000010"
+    },
+    "at": {
+      "$date": "2026-11-29T11:00:00Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6744d0a1f1a2b3c4d5e6003d"
+    },
+    "action": "REQUEST_UPDATED",
+    "actor": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "email": "divya@approvalflow.test",
+      "role": "USER"
+    },
+    "entityType": "REQUEST",
+    "entityId": "REQ-2026-000010",
+    "details": {
+      "requestNo": "REQ-2026-000010",
+      "changedFields": [
+        "title",
+        "priority"
+      ]
+    },
+    "at": {
+      "$date": "2026-11-29T11:20:00Z"
+    }
+  }
+]

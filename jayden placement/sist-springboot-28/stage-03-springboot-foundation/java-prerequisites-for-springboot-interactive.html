@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Java Prerequisites for Spring Boot — Interactive Guide</title>
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--ink:#182235;--muted:#65738a;--line:#e0e6ef;--accent:#315bd6;--soft:#edf2ff;--code:#101827;--green:#147d4b;--red:#bd3434;--amber:#a65d08}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b59,#315bd6 65%,#087e79);color:white;padding:38px 22px}
+.hero{max-width:none;margin:0 auto;padding-left:clamp(18px,2.2vw,36px);padding-right:clamp(18px,2.2vw,36px)}.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750;opacity:.8}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:9px 0 13px}.hero p{max-width:790px;color:#e5ecff;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{border:1px solid #ffffff55;background:#ffffff18;border-radius:99px;padding:4px 10px;font-size:.78rem}
+.wrap{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.5vw,26px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;transition:grid-template-columns .25s ease}.wrap.drawer-collapsed{grid-template-columns:0 minmax(0,1fr)}.wrap.drawer-collapsed nav{opacity:0;visibility:hidden;pointer-events:none;padding:0;border:0;overflow:hidden}
+nav{position:sticky;top:14px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+nav b{display:block;margin:0 0 8px}nav a{display:block;text-decoration:none;color:var(--muted);padding:6px 8px;border-radius:8px;font-size:.88rem}nav a:hover,nav a.active{background:var(--soft);color:var(--accent);font-weight:700}
+main{min-width:0;width:100%}.toolbar{width:100%;display:flex;justify-content:flex-end;gap:8px;padding:12px clamp(12px,1.5vw,26px) 0}.toolbar button{font-weight:650}.toolbar .toggle-icon{font-size:1.05rem;margin-right:5px}.section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:23px;margin-bottom:17px;scroll-margin-top:18px;box-shadow:0 5px 18px #1c315008}
+h2{font-size:1.45rem;margin:0 0 9px}h3{font-size:1.04rem;margin:18px 0 7px}.muted{color:var(--muted)}.lead{font-size:1.05rem;color:var(--muted)}
+.complete-example{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.complete-example h3{margin-top:0}.complete-example pre{max-height:620px}.callout{background:var(--soft);border-left:4px solid var(--accent);padding:11px 14px;border-radius:0 9px 9px 0;margin:13px 0}.callout.warn{background:#fff7e8;border-color:#d38a22}.callout.good{background:#effaf3;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:11px;padding:13px}.tile b{display:block;margin-bottom:4px}
+pre{background:var(--code);color:#e5edf8;padding:16px;border-radius:11px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:10px 0;white-space:pre}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.copy{float:right;background:#27364d;color:white;border:1px solid #52627a;border-radius:7px;padding:4px 8px;font-size:12px;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.91rem}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f6f8fc}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab,button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;font-size:.9rem}.tab.active,button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.tab-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:14px}.tab-panel.active{display:block}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.node{padding:10px 13px;border:1px solid #cdd8fb;background:var(--soft);border-radius:9px;font-weight:700}.arrow{color:var(--accent);font-weight:800}
+.question{border-bottom:1px solid var(--line);padding:14px 0}.question:last-child{border:0}.question label{display:block;padding:6px 8px;border-radius:7px;cursor:pointer}.question label:hover{background:#f5f7fb}.feedback{font-weight:650;margin-top:6px}.right{color:var(--green)}.wrong{color:var(--red)}
+.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.checklist label{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start}.checklist input{margin-top:6px;accent-color:var(--accent)}.checklist label.done span{text-decoration:line-through;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:.86rem}
+@media(max-width:820px){.wrap,.wrap.drawer-collapsed{grid-template-columns:minmax(0,1fr)}nav{position:relative;top:auto;max-height:220px;display:flex;gap:4px;overflow:auto;white-space:nowrap;opacity:1;visibility:visible;padding:10px}nav b{display:none}nav a{display:inline-block}.wrap.drawer-collapsed nav{display:none}.grid{grid-template-columns:1fr}.section{padding:17px}}
+@media print{nav,button,.copy{display:none!important}.wrap{display:block}.section{break-inside:avoid;box-shadow:none}}
+</style><style>
+/* ================= T.I.M.E. professional theme ================= */
+:root{--t-brand:#2B4C8C;--t-brand-700:#1E3A70;--t-brand-900:#0F2147;--t-brand-50:#F1F4FA;--t-brand-100:#E1E8F5;
+--t-ink:#0F172A;--t-body:#334155;--t-muted:#64748B;--t-line:#E2E8F0;--t-bg:#F7F9FC;--t-surface:#FFFFFF;--t-code:#0B1220;--t-gold:#E3B341;
+--tb-h:60px;--dw:280px}
+[data-theme="dark"]{--t-brand:#8FB0F0;--t-brand-700:#B9CCF5;--t-brand-50:#1A2742;--t-brand-100:#233457;--t-ink:#E8EEF8;--t-body:#C4CEDD;--t-muted:#94A3B8;--t-line:#263449;--t-bg:#0B1220;--t-surface:#111A2B;--t-code:#070C16}
+html{scroll-padding-top:calc(var(--tb-h) + 16px)}
+body{background:var(--t-bg)!important;color:var(--t-body);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,strong,th{color:var(--t-ink)}
+h2{font-size:1.375rem!important;font-weight:650;letter-spacing:-.01em;margin:0 0 10px!important}
+h3{font-size:1.0625rem!important;font-weight:600}
+p{color:var(--t-body)}
+.muted,.lead{color:var(--t-muted)!important}
+code,pre,.tree,.inlinecode{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+::selection{background:rgba(43,76,140,.2)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--t-brand);outline-offset:2px}
+
+/* ---------- Top bar ---------- */
+.tb{position:sticky!important;top:0;z-index:60;height:var(--tb-h);display:flex!important;align-items:center;gap:14px;padding:0 20px 0 12px!important;background:var(--t-surface)!important;border-bottom:1px solid var(--t-line);box-shadow:none!important;color:var(--t-ink)}
+.tb .tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb .tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.tb .tb-brand img{width:36px;height:36px;flex:none}
+.tb .tb-brand span{display:flex;flex-direction:column;line-height:1.15}
+.tb .tb-brand b{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--t-brand)}
+.tb .tb-brand small{font-size:11px;color:var(--t-muted);font-weight:500}
+.tb .tb-sep{width:1px;height:28px;background:var(--t-line);flex:none}
+.tb .tb-title{font-size:14px;font-weight:600;color:var(--t-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tb-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.tb-btn{display:inline-flex!important;align-items:center;gap:8px;height:36px;padding:0 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:var(--t-body)!important;font:500 13.5px/1 Inter,system-ui,sans-serif!important;cursor:pointer;transform:none!important;transition:background .15s,color .15s}
+.tb-btn:hover{background:var(--t-brand-50)!important;color:var(--t-brand)!important}
+.tb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tb-btn.icon{width:38px;padding:0!important;justify-content:center}
+body.drawer-open .tb-btn.icon{background:var(--t-brand-50)!important;color:var(--t-brand)!important}
+
+/* ---------- Side drawer ---------- */
+.drawer{position:fixed!important;top:var(--tb-h)!important;left:0;bottom:auto!important;width:var(--dw)!important;max-height:none!important;height:calc(100vh - var(--tb-h))!important;height:calc(100dvh - var(--tb-h))!important;z-index:50;margin:0!important;
+ display:block!important;overflow-y:auto!important;white-space:normal!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ background:var(--t-surface)!important;border:0!important;border-right:1px solid var(--t-line)!important;border-radius:0!important;box-shadow:none!important;
+ padding:22px 14px 28px!important;transform:translateX(-100%);transition:transform .25s ease}
+body.drawer-open .drawer{transform:none}
+.drawer > b,.drawer > strong{display:block!important;font-size:11px!important;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t-muted)!important;margin:0 10px 10px!important}
+.drawer a{display:block!important;position:relative;padding:7px 10px 7px 14px!important;margin:1px 0!important;border-radius:6px!important;font-size:13.5px!important;font-weight:450;color:var(--t-body)!important;text-decoration:none;background:none!important;box-shadow:none!important}
+.drawer a:hover{background:var(--t-brand-50)!important;color:var(--t-ink)!important}
+.drawer a.active{background:var(--t-brand-50)!important;color:var(--t-brand)!important;font-weight:600!important}
+.drawer a.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--t-brand)}
+.drawer .progress{margin:4px 10px 6px!important}.drawer > small{display:block;margin:0 10px 14px;font-size:12px}
+.drawer nav{display:block!important;position:static!important;padding:0!important;border:0!important;background:none!important;max-height:none!important;box-shadow:none!important}
+.backdrop{display:none;position:fixed;inset:var(--tb-h) 0 0 0;background:rgba(15,23,42,.45);z-index:45}
+
+/* ---------- Content offset ---------- */
+.shift{transition:margin-left .25s ease}
+@media(min-width:1024px){body.drawer-open .shift{margin-left:var(--dw)!important}}
+@media(max-width:1023px){body.drawer-open .backdrop{display:block}body.drawer-open .drawer{box-shadow:0 10px 40px rgba(15,23,42,.25)!important}
+ .tb .tb-brand small,.tb .tb-sep,.tb .tb-title{display:none}.tb-btn .lbl{display:none}.tb-btn{width:38px;padding:0!important;justify-content:center}}
+.page{display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:32px clamp(16px,3vw,40px) 16px!important}
+.page > main{max-width:none;margin:0 auto!important}
+
+/* ---------- Hero band ---------- */
+.hero-band{position:relative;box-shadow:none!important;background:linear-gradient(135deg,#0F2147 0%,#1E3A70 60%,#2B4C8C 100%)!important;color:#fff;padding:44px clamp(16px,3vw,40px) 46px!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden}
+.hero-band::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.04);pointer-events:none}
+.hero-band .hero{max-width:none!important;margin:0 auto!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;position:relative;z-index:1}
+.hero-band .eyebrow{display:block;font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:var(--t-gold)!important;opacity:1!important;margin:0 0 12px}
+.hero-band h1{color:#fff!important;font-size:clamp(1.9rem,3.4vw,2.6rem)!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.02em!important;margin:0 0 14px!important}
+.hero-band p{color:#CBD5E1!important;max-width:720px;font-size:15.5px;margin:0!important}
+.hero-band .chips,.hero-band .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-band .chip,.hero-band .pill{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#E2E8F0!important;border-radius:6px!important;padding:5px 10px!important;font-size:12.5px!important;font-weight:500}
+
+/* ---------- Content cards ---------- */
+main section,.section,.intro,.step,.panel{background:var(--t-surface)!important;border:1px solid var(--t-line)!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important;padding:30px 32px!important;margin:0 0 20px!important}
+.tile,.card,.mini{background:var(--t-surface)!important;border:1px solid var(--t-line)!important;border-radius:10px!important;padding:16px 18px!important;box-shadow:none!important}
+.tile b,.card h3,.mini b{color:var(--t-ink)!important;font-weight:600}
+.callout{background:var(--t-brand-50)!important;border:0!important;border-left:3px solid var(--t-brand)!important;border-radius:0 8px 8px 0!important;color:var(--t-body)!important;padding:12px 16px!important}
+.callout.warn,.callout.warning{background:#FFF8EB!important;border-left-color:#D97706!important}
+.callout.good,.callout.success{background:#EFFAF4!important;border-left-color:#15803D!important}
+[data-theme="dark"] .callout.success{background:#10291d!important}
+table{width:100%;border:1px solid var(--t-line)!important;border-collapse:separate!important;border-spacing:0;border-radius:10px;overflow:hidden;font-size:14px!important}
+th{background:var(--t-bg)!important;font-size:11.5px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)!important}
+th,td{padding:11px 14px!important;border-bottom:1px solid var(--t-line)!important}
+tr:last-child td{border-bottom:0!important}
+pre{background:var(--t-code)!important;color:#E2E8F0!important;border:1px solid #1C2840;border-radius:10px!important;font-size:13px!important;line-height:1.6!important}
+.copy{background:rgba(255,255,255,.06)!important;color:#CBD5E1!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;font-size:12px!important;padding:4px 10px!important}
+.copy:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.codebox{border:1px solid #1C2840;border-radius:10px!important}.codebar{background:#131D31!important}
+.codebar button{background:rgba(255,255,255,.08)!important;color:#E2E8F0!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;font-weight:500!important}
+.inlinecode,p code,li code,td code,.tile code{background:var(--t-brand-50);color:var(--t-brand-700);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre code{background:none!important;color:inherit!important;padding:0!important}
+button.primary,.tab.active,.tabs button.active{background:var(--t-brand)!important;border-color:var(--t-brand)!important;color:#fff!important}
+main button{border-radius:8px!important;font-weight:500}
+.node,.flow span{background:var(--t-brand-50)!important;border:1px solid var(--t-brand-100)!important;color:var(--t-ink)!important;border-radius:8px!important;font-weight:600!important}
+.arrow,.flow i{color:var(--t-brand)!important}
+.tag,.badge{background:var(--t-brand-50)!important;color:var(--t-brand)!important;border-radius:4px!important;letter-spacing:.06em}
+.num{background:var(--t-brand)!important;color:#fff!important;border-radius:8px!important}
+.progress span,.progress>span{background:var(--t-brand)!important}
+.checklist input,.check input{accent-color:var(--t-brand)}
+
+/* ---------- Footer ---------- */
+.t-footer{display:flex!important;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left!important;background:var(--t-surface);border-top:1px solid var(--t-line);padding:20px clamp(16px,3vw,40px)!important;margin:24px 0 0!important;max-width:none!important;color:var(--t-muted);font-size:12.5px!important}
+.t-footer .f-org{display:flex;align-items:center;gap:10px;color:var(--t-ink);font-weight:600;font-size:13px}
+.t-footer .f-org img{width:30px;height:30px}
+main .t-footer{border:1px solid var(--t-line);border-radius:12px;margin:8px 0 24px!important}
+
+@media(max-width:700px){main section,.section,.intro,.step,.panel{padding:20px 18px!important}.grid,.three{grid-template-columns:1fr!important}}
+@media print{.tb,.drawer,.backdrop{display:none!important}.shift{margin-left:0!important}.hero-band{print-color-adjust:exact;-webkit-print-color-adjust:exact}main section,.section,.step{break-inside:avoid}}
+</style>
+</head>
+<body class="drawer-open">
+<div class="tb"><div class="tb-left"><button type="button" class="tb-btn icon" id="tbDrawer" aria-label="Toggle contents" title="Toggle contents" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><a class="tb-brand" href="#"><img src="data:image/png;base64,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" alt="T.I.M.E. logo"><span><b>T.I.M.E.</b><small>Triumphant Institute of Management Education</small></span></a><span class="tb-sep"></span><span class="tb-title">Java Prerequisites for Spring Boot</span></div><div class="tb-actions"><button type="button" class="tb-btn" id="tbPrint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="lbl">Print</span></button><button type="button" class="tb-btn" id="tbFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></div></div><div class="backdrop"></div>
+<header class="hero-band shift"><div class="hero"><div class="eyebrow">Java foundations · Spring Boot preparation</div><h1>Java Prerequisites<br>for Spring Boot</h1><p>A focused, interactive bridge from Core Java to Spring Boot. Learn the language features you will actually use in controllers, services, repositories, DTOs, validation and exception handling.</p><div class="chips"><span class="chip">Concept explanations</span><span class="chip">Copy-ready examples</span><span class="chip">Interactive comparisons</span><span class="chip">Readiness quiz</span><span class="chip">Complete runnable code</span></div></div></header>
+<div class="wrap page shift" id="pageLayout">
+<nav id="roadmapNav" class="drawer" aria-label="Contents"><b>Learning roadmap</b>
+<a href="#roadmap">Study order</a><a href="#jdk">1. JDK & running Java</a><a href="#basics">2. Java basics</a><a href="#oop">3. Classes & OOP (4 pillars)</a><a href="#constructors">4. Constructors & this</a><a href="#interfaces">5. Interfaces</a><a href="#composition">6. Abstract & composition</a><a href="#access">7. Encapsulation & final</a><a href="#static">8. static</a><a href="#packages">9. Packages & imports</a><a href="#equality">10. equals & hashCode</a><a href="#collections">11. Collections & generics</a><a href="#exceptions">12. Exceptions</a><a href="#annotations">13. Annotations</a><a href="#reflection">14. Reflection</a><a href="#enum">15. Enums</a><a href="#records">16. Records</a><a href="#functional">17. Functional interfaces</a><a href="#streams">18. Lambdas & Streams</a><a href="#optional">19. Optional</a><a href="#datetime">20. Date & time</a><a href="#json">21. JSON mapping basics</a><a href="#di">22. Dependency injection</a><a href="#build">23. Maven, Gradle & Git</a><a href="#logging">24. Logging</a><a href="#http">25. HTTP & REST</a><a href="#sql">26. SQL & JDBC</a><a href="#testing">27. Unit testing</a><a href="#checklist">Readiness checklist</a><a href="#quiz">Knowledge check</a>
+</nav>
+<main>
+<section class="section" id="roadmap"><h2>How much Java do students need?</h2><p class="lead">Students do not need to master every Core Java topic again. They should be comfortable reading, writing and explaining the following concepts before starting a Spring Boot project.</p>
+<div class="grid"><div class="tile"><b>Must know first</b>Classes, objects, constructors, interfaces, encapsulation, access modifiers, <code>final</code>, collections, generics and exception handling.</div><div class="tile"><b>Modern Java used frequently</b>Annotations, enums, lambdas, Streams, Optional and Records.</div><div class="tile"><b>Useful supporting knowledge</b>Static members, inheritance, polymorphism, composition, Date/Time API and basic JSON.</div><div class="tile"><b>Not a prerequisite to relearn deeply</b>Applets, AWT/Swing, Java serialization internals, advanced concurrency and JVM tuning.</div></div>
+<div class="callout good"><b>Suggested sequence:</b> JDK &amp; Java basics → OOP (4 pillars) → interfaces &amp; constructors → collections/generics → exceptions → annotations &amp; reflection → records → <b>functional interfaces → lambdas &amp; Streams → Optional</b> → dependency injection → tooling (Maven, Git, logging) → HTTP, SQL and testing → Spring Boot. Each topic only uses ideas taught earlier.</div>
+<table><tr><th>Priority</th><th>Topics</th><th>Why Spring Boot needs them</th></tr><tr><td>Essential</td><td>Class, object, constructor, interface, DI-ready design</td><td>Controllers, services, repositories and dependency injection</td></tr><tr><td>Essential</td><td>Collections, generics, exceptions</td><td>API lists, typed responses and error handling</td></tr><tr><td>High</td><td>Annotations, enums, records</td><td>Spring metadata, fixed states and DTOs</td></tr><tr><td>High</td><td>Lambdas, Streams, Optional</td><td>Filtering, mapping and handling absent values</td></tr><tr><td>Useful</td><td>Date/Time, JSON, static</td><td>Request/response data and utility behaviour</td></tr><tr><td>Essential</td><td>Packages, imports, JDK setup</td><td>Component scanning, project structure and running the application</td></tr><tr><td>High</td><td>Functional interfaces, method references</td><td>Lambdas in Optional, Streams and mappers</td></tr><tr><td>Useful</td><td>equals/hashCode, abstract classes, composition</td><td>Correct collections behaviour and clean component design</td></tr></table>
+<h3>Additional prerequisites added</h3><table><tr><th>Priority</th><th>Topic</th><th>Why Spring Boot needs it</th></tr><tr><td>Essential</td><td>Java basics, dependency injection by hand</td><td>Everyday syntax and the idea behind IoC</td></tr><tr><td>Essential</td><td>HTTP/REST, SQL/JDBC</td><td>Controllers, status codes, repositories and JPA</td></tr><tr><td>High</td><td>Maven/Gradle, Git, logging, JUnit/Mockito</td><td>Building, versioning, diagnosing and testing the app</td></tr><tr><td>Useful</td><td>Reflection</td><td>Explains how annotations and component scanning work</td></tr></table>
+</section>
+
+<section class="section" id="jdk"><h2>1. JDK setup, compiling and running</h2><p>Before writing Spring Boot code, students must be able to install a JDK, confirm the version and run Java from the terminal. <b>Spring Boot 3.x requires Java 17 or later</b>; Java 21 (an LTS release) is a common choice for new projects.</p>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>JDK</td><td>Java Development Kit: compiler (<code>javac</code>), runtime and tools. Required for development.</td></tr>
+<tr><td>JRE / runtime</td><td>What runs compiled bytecode. Included in the JDK.</td></tr>
+<tr><td>JVM</td><td>The virtual machine that executes <code>.class</code> bytecode.</td></tr>
+<tr><td>JAR</td><td>A zip archive of classes and resources. Spring Boot builds an executable “fat” JAR.</td></tr>
+<tr><td>Classpath</td><td>Where the JVM looks for classes and libraries. Maven manages it for you.</td></tr>
+<tr><td><code>JAVA_HOME</code></td><td>Environment variable pointing to the JDK folder; used by Maven and IDEs.</td></tr></table>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>java -version            # runtime version (should be 17 or later)
+javac -version           # compiler version
+echo $JAVA_HOME          # macOS/Linux   (Windows: echo %JAVA_HOME%)
+mvn -v                   # shows which Java version Maven is using
+
+javac Main.java          # compile -&gt; Main.class
+java Main                # run the class
+java Main.java           # Java 11+: compile and run a single file directly
+java -jar target/demo-0.0.1-SNAPSHOT.jar   # run a packaged Spring Boot app</code></pre>
+<div class="callout warn"><b>Common pitfall:</b> the IDE, the terminal and Maven may each use a different JDK. If Maven reports <code>release version 21 not supported</code> or <code>invalid target release</code>, check <code>mvn -v</code> and <code>JAVA_HOME</code>.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: java Main.java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Java version : " + System.getProperty("java.version"));
+        System.out.println("Vendor       : " + System.getProperty("java.vendor"));
+        System.out.println("Java home    : " + System.getProperty("java.home"));
+        System.out.println("Feature level: " + Runtime.version().feature());
+        boolean ready = Runtime.version().feature() &gt;= 17;
+        System.out.println(ready ? "Ready for Spring Boot 3" : "Upgrade to Java 17 or later");
+    }
+}</code></pre></div></section>
+
+<section class="section" id="basics"><h2>2. Java language basics</h2><p>Before OOP, students must be fluent in the building blocks used inside every method: variables, data types, operators, decisions, loops, methods, arrays and Strings.</p><table><tr><th>Topic</th><th>Know this</th></tr><tr><td>Primitives vs wrappers</td><td><code>int</code>/<code>double</code>/<code>boolean</code> vs <code>Integer</code>/<code>Double</code>/<code>Boolean</code>. Wrappers can be <code>null</code> and are required in generics (<code>List&lt;Integer&gt;</code>); entity ids are usually <code>Long</code>.</td></tr><tr><td>String</td><td>Immutable. Compare with <code>equals()</code>, never <code>==</code>. Know <code>isBlank</code>, <code>trim</code>, <code>split</code>, <code>String.format</code>, <code>StringBuilder</code>.</td></tr><tr><td>Control flow</td><td><code>if/else</code>, <code>switch</code>, <code>for</code>, enhanced <code>for</code>, <code>while</code>, <code>break/continue</code>.</td></tr><tr><td>Methods</td><td>Parameters, return types, overloading, pass-by-value of references.</td></tr><tr><td><code>var</code>, text blocks</td><td>Java 10+ local type inference; Java 15+ <code>"""</code> multi-line strings (handy for JSON and SQL).</td></tr></table><div class="complete-example"><h3>Complete runnable example — Main.java</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java  (Java 15+)
+public class Main {
+    static int square(int n) { return n * n; }                // method
+
+    public static void main(String[] args) {
+        int count = 5;  double price = 99.5;  boolean active = true;   // primitives
+        Integer maybe = null;                                  // wrapper can be null
+        String name = "  Arun  ";
+        System.out.println(name.trim().toUpperCase() + " " + "arun".equals(name.trim()));
+
+        for (int i = 1; i &lt;= 3; i++) System.out.println(i + " squared = " + square(i));
+        int[] marks = {80, 45, 92};                            // array
+        int total = 0;
+        for (int m : marks) total += m;                        // enhanced for
+        System.out.println("Average = " + (double) total / marks.length);
+
+        String grade = switch (total / marks.length) {         // switch expression
+            case 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100 -&gt; "A";
+            default -&gt; total / marks.length &gt;= 60 ? "B" : "C";
+        };
+        var text = """
+            {"name":"Arun","grade":"%s"}
+            """.formatted(grade);                              // var + text block
+        System.out.print(text);
+
+        StringBuilder sb = new StringBuilder();                // efficient concatenation
+        for (String s : new String[]{"a", "b", "c"}) sb.append(s).append(',');
+        System.out.println(sb);
+        System.out.println(maybe == null ? "no value" : "value");
+    }
+}</code></pre></div></section>
+
+<section class="section" id="oop"><h2>3. Classes, Objects and OOP</h2><p>A class defines a type; an object is an instance of that class. Spring-managed components are still ordinary Java objects whose creation and wiring are managed by Spring.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class User {
+    private String name;
+    private String email;
+
+    public void display() {
+        System.out.println(name + " - " + email);
+    }
+}
+
+User user = new User();</code></pre>
+<div class="grid"><div class="tile"><b>Encapsulation</b>Keep fields private and expose controlled behaviour through methods.</div><div class="tile"><b>Abstraction</b>Expose what a component does while hiding implementation details.</div><div class="tile"><b>Inheritance</b>Reuse or specialize behaviour with <code>extends</code>; use it where an is-a relationship exists.</div><div class="tile"><b>Polymorphism</b>Use a parent type or interface to refer to different implementations.</div></div>
+<div class="callout">Spring connection: a <code>UserController</code>, <code>UserService</code> and <code>UserRepository</code> are classes whose objects collaborate to process a request.</div>
+<h3>The four pillars — complete implementation</h3><p class="muted">Each example is a standalone file: save as <code>Main.java</code>, then run <code>java Main.java</code> (Java 11+).</p><div class="complete-example"><h3>Pillar 1 — Encapsulation</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+class BankAccount {
+    private double balance;                       // hidden state
+
+    public BankAccount(double openingBalance) {
+        if (openingBalance &lt; 0) throw new IllegalArgumentException("Negative opening balance");
+        this.balance = openingBalance;
+    }
+    public void deposit(double amount) {          // controlled access + validation
+        if (amount &lt;= 0) throw new IllegalArgumentException("Deposit must be positive");
+        balance += amount;
+    }
+    public void withdraw(double amount) {
+        if (amount &gt; balance) throw new IllegalStateException("Insufficient funds");
+        balance -= amount;
+    }
+    public double getBalance() { return balance; } // read-only view, no setter
+}
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount(1000);
+        acc.deposit(500);
+        acc.withdraw(200);
+        System.out.println("Balance: " + acc.getBalance());   // 1300.0
+        // acc.balance = 99999;   // compile error: balance has private access
+    }
+}</code></pre></div><div class="complete-example"><h3>Pillar 2 — Abstraction</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+abstract class Payment {                          // hides HOW, exposes WHAT
+    protected final double amount;
+    Payment(double amount) { this.amount = amount; }
+    public abstract void pay();                   // each subclass supplies the detail
+    public void receipt() { System.out.println("Paid Rs." + amount); }   // shared behaviour
+}
+class UpiPayment extends Payment {
+    UpiPayment(double amount) { super(amount); }
+    @Override public void pay() { System.out.println("Processing UPI payment..."); }
+}
+class CardPayment extends Payment {
+    CardPayment(double amount) { super(amount); }
+    @Override public void pay() { System.out.println("Charging card..."); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Payment payment = new UpiPayment(750);    // caller depends only on the abstraction
+        payment.pay();
+        payment.receipt();
+    }
+}</code></pre></div><div class="complete-example"><h3>Pillar 3 — Inheritance</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+class Employee {
+    protected String name;
+    protected double baseSalary;
+    Employee(String name, double baseSalary) { this.name = name; this.baseSalary = baseSalary; }
+    public double salary() { return baseSalary; }
+    public void show() { System.out.println(name + " earns " + salary()); }
+}
+class Manager extends Employee {                  // Manager IS-A Employee
+    private final double bonus;
+    Manager(String name, double baseSalary, double bonus) {
+        super(name, baseSalary);                  // call the parent constructor first
+        this.bonus = bonus;
+    }
+    @Override public double salary() { return super.salary() + bonus; }  // reuse + extend
+}
+public class Main {
+    public static void main(String[] args) {
+        Employee e = new Employee("Arun", 50000);
+        Manager m = new Manager("Meena", 80000, 15000);
+        e.show();   // Arun earns 50000.0
+        m.show();   // Meena earns 95000.0  (inherited show(), overridden salary())
+    }
+}</code></pre></div><div class="complete-example"><h3>Pillar 4 — Polymorphism (overriding and overloading)</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+interface Notifier { void send(String message); }
+
+class EmailNotifier implements Notifier {
+    public void send(String message) { System.out.println("EMAIL: " + message); }
+}
+class SmsNotifier implements Notifier {
+    public void send(String message) { System.out.println("SMS: " + message); }
+}
+class Calculator {
+    int add(int a, int b) { return a + b; }               // compile-time polymorphism
+    double add(double a, double b) { return a + b; }      // (method overloading)
+}
+public class Main {
+    public static void main(String[] args) {
+        // Runtime polymorphism: same reference type, behaviour chosen by actual object
+        Notifier[] notifiers = { new EmailNotifier(), new SmsNotifier() };
+        for (Notifier n : notifiers) n.send("Order shipped");
+
+        Calculator c = new Calculator();
+        System.out.println(c.add(2, 3));        // 5
+        System.out.println(c.add(2.5, 3.5));    // 6.0
+    }
+}</code></pre></div><div class="callout good"><b>Spring connection:</b> encapsulation protects entity state, abstraction becomes <code>interface UserService</code>, inheritance gives shared base classes, and polymorphism lets Spring inject <code>UserServiceImpl</code> wherever <code>UserService</code> is required.</div></section>
+
+<section class="section" id="constructors"><h2>4. Constructors, this and object creation</h2><p>A constructor initializes an object. Constructor knowledge is essential because Spring commonly supplies dependencies through constructors.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class UserService {
+    private final UserRepository repository;
+
+    public UserService(UserRepository repository) {
+        this.repository = repository;
+    }
+}</code></pre>
+<ul><li>Constructor name must match the class name.</li><li>A constructor has no return type, not even <code>void</code>.</li><li><code>this</code> refers to the current object.</li><li>If no constructor is declared, Java provides a default no-argument constructor. Once you declare a constructor, that default is not automatically supplied.</li></ul>
+<div class="callout good"><b>Spring connection:</b> Spring can call the constructor and pass the required <code>UserRepository</code> bean. This is constructor injection.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+class UserRepository {
+    public void save(String name) {
+        System.out.println("Saved user: " + name);
+    }
+}
+class UserService {
+    private final UserRepository repository;
+
+    // Constructor injection: dependency is supplied from outside
+    public UserService(UserRepository repository) {
+        this.repository = repository;
+    }
+    public void register(String name) {
+        repository.save(name);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        UserRepository repository = new UserRepository();
+        UserService service = new UserService(repository);
+        service.register("Arun");
+    }
+}</code></pre></div></section>
+
+<section class="section" id="interfaces"><h2>5. Interfaces and implementations</h2><p>An interface defines a contract. A class implements that contract and provides its behaviour. This lets code depend on an abstraction instead of a concrete implementation.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public interface NotificationService {
+    void send(String message);
+}
+
+@Service
+public class EmailNotificationService
+        implements NotificationService {
+    public void send(String message) {
+        System.out.println("Email: " + message);
+    }
+}</code></pre>
+<p>A controller or another service can declare a dependency using <code>NotificationService</code>, rather than hard-coding <code>EmailNotificationService</code>.</p>
+<div class="callout">Spring connection: when more than one bean implements the same interface, Spring may need a selection hint such as <code>@Qualifier</code> or <code>@Primary</code>.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+interface PaymentService {
+    void pay(double amount);
+}
+class UpiPaymentService implements PaymentService {
+    @Override
+    public void pay(double amount) {
+        System.out.println("Paid Rs." + amount + " using UPI");
+    }
+}
+class CheckoutService {
+    private final PaymentService paymentService;
+    CheckoutService(PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+    void checkout(double amount) {
+        paymentService.pay(amount);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        PaymentService payment = new UpiPaymentService();
+        CheckoutService checkout = new CheckoutService(payment);
+        checkout.checkout(1250.00);
+    }
+}</code></pre></div></section>
+
+<section class="section" id="composition"><h2>6. Abstract classes, interfaces and composition</h2><p>Both abstract classes and interfaces describe behaviour that other classes complete. Knowing when to use each—and when to avoid inheritance entirely—helps you design clean Spring components.</p>
+<table><tr><th></th><th>Abstract class</th><th>Interface</th></tr>
+<tr><td>Instances</td><td>Cannot be instantiated</td><td>Cannot be instantiated</td></tr>
+<tr><td>State</td><td>Can hold instance fields</td><td>Only constants (<code>static final</code>)</td></tr>
+<tr><td>Constructors</td><td>Yes</td><td>No</td></tr>
+<tr><td>Inheritance</td><td>A class extends only one</td><td>A class can implement many</td></tr>
+<tr><td>Methods</td><td>Abstract and concrete</td><td>Abstract, <code>default</code>, <code>static</code> and <code>private</code></td></tr>
+<tr><td>Use when</td><td>Sharing code and state among closely related classes</td><td>Defining a capability or contract (most Spring services)</td></tr></table>
+<h3>Composition over inheritance</h3><p>Inheritance models an <b>is-a</b> relationship. Composition models a <b>has-a</b> relationship: a class holds references to collaborators and delegates work to them. Spring applications are built mostly by composition—a controller <em>has a</em> service, a service <em>has a</em> repository—and the container injects those collaborators.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Inheritance: tightly bound to one parent
+class OrderService extends EmailSender { }
+
+// Composition: depends on a contract, easy to replace or mock
+class OrderService {
+    private final NotificationSender sender;
+    OrderService(NotificationSender sender) { this.sender = sender; }
+}</code></pre>
+<div class="callout good">Spring connection: prefer small interfaces plus constructor-injected collaborators. Deep inheritance hierarchies make components harder to test and change.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+interface NotificationSender {
+    void send(String to, String message);
+    default String channel() { return "generic"; }           // default method
+}
+abstract class BaseSender implements NotificationSender {
+    private int sentCount;                                    // shared state
+    @Override
+    public final void send(String to, String message) {      // template method
+        deliver(to, "[" + channel() + "] " + message);
+        sentCount++;
+    }
+    protected abstract void deliver(String to, String text);
+    int getSentCount() { return sentCount; }
+}
+class EmailSender extends BaseSender {
+    @Override public String channel() { return "email"; }
+    @Override protected void deliver(String to, String text) { System.out.println("Email to " + to + ": " + text); }
+}
+class SmsSender extends BaseSender {
+    @Override public String channel() { return "sms"; }
+    @Override protected void deliver(String to, String text) { System.out.println("SMS to " + to + ": " + text); }
+}
+class OrderService {                                          // composition
+    private final NotificationSender sender;
+    OrderService(NotificationSender sender) { this.sender = sender; }
+    void placeOrder(String customer) { sender.send(customer, "Your order is confirmed"); }
+}
+public class Main {
+    public static void main(String[] args) {
+        new OrderService(new EmailSender()).placeOrder("arun@example.com");
+        new OrderService(new SmsSender()).placeOrder("+91-90000-00000");
+    }
+}</code></pre></div></section>
+
+<section class="section" id="access"><h2>7. Encapsulation, access modifiers and final</h2>
+<table><tr><th>Modifier</th><th>Visibility</th></tr><tr><td><code>private</code></td><td>Inside the declaring class</td></tr><tr><td><code>default</code> (no modifier)</td><td>Within the same package</td></tr><tr><td><code>protected</code></td><td>Same package and subclasses, subject to Java access rules</td></tr><tr><td><code>public</code></td><td>Accessible wherever the type/member is accessible</td></tr></table>
+<p><code>final</code> has different uses depending on what it modifies:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>final int maxUsers = 100;  // cannot reassign variable
+final class Utility { }    // cannot be subclassed
+final void process() { }   // cannot be overridden</code></pre>
+<div class="callout warn"><b>Important:</b> A final reference cannot point to a different object, but the referenced object may still be mutable. <code>final List&lt;String&gt;</code> does not make the list contents immutable.</div>
+<div class="callout good">Spring connection: constructor-injected dependencies are commonly stored in <code>private final</code> fields.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+class BankAccount {
+    private double balance; // private: cannot be accessed directly outside
+    public BankAccount(double openingBalance) {
+        if (openingBalance &lt; 0) throw new IllegalArgumentException("Negative balance");
+        this.balance = openingBalance;
+    }
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("Amount must be positive");
+        balance += amount;
+    }
+    public double getBalance() { return balance; }
+}
+public class Main {
+    public static void main(String[] args) {
+        final BankAccount account = new BankAccount(1000);
+        account.deposit(500);
+        // account = new BankAccount(0); // Not allowed: final reference
+        System.out.println("Balance: " + account.getBalance());
+    }
+}</code></pre></div></section>
+
+<section class="section" id="static"><h2>8. static members</h2><p>A static field or method belongs to the class rather than to an individual object.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class AppInfo {
+    public static final String APP_NAME = "User Portal";
+
+    public static void printName() {
+        System.out.println(APP_NAME);
+    }
+}
+
+AppInfo.printName();</code></pre>
+<p>Know how to call static methods, constants and utility functions. Do not make every service method static: Spring-managed services normally use instance methods and injected dependencies.</p>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+class ApplicationInfo {
+    public static final String APPLICATION_NAME = "Student Portal";
+    private static int launchedCount = 0;
+    public ApplicationInfo() { launchedCount++; }
+    public static int getLaunchedCount() { return launchedCount; }
+    public static void printApplicationName() {
+        System.out.println(APPLICATION_NAME);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        new ApplicationInfo();
+        new ApplicationInfo();
+        ApplicationInfo.printApplicationName();
+        System.out.println("Instances: " + ApplicationInfo.getLaunchedCount());
+    }
+}</code></pre></div></section>
+
+<section class="section" id="packages"><h2>9. Packages and imports</h2><p>A package groups related classes and gives each class a fully qualified name such as <code>com.example.demo.service.UserService</code>. The package name mirrors the folder structure on disk.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>src/main/java/com/example/demo/
+├── DemoApplication.java          // package com.example.demo;
+├── controller/UserController.java // package com.example.demo.controller;
+├── service/UserService.java       // package com.example.demo.service;
+├── repository/UserRepository.java // package com.example.demo.repository;
+└── dto/UserResponse.java          // package com.example.demo.dto;</code></pre>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>package com.example.demo.controller;
+
+import com.example.demo.service.UserService;   // class from another package
+import java.util.List;                         // JDK class
+
+public class UserController {
+    private final UserService service;
+    public UserController(UserService service) { this.service = service; }
+}</code></pre>
+<table><tr><th>Form</th><th>Example</th><th>Meaning</th></tr>
+<tr><td>Single-type import</td><td><code>import java.util.List;</code></td><td>Imports one type (preferred, explicit)</td></tr>
+<tr><td>Wildcard import</td><td><code>import java.util.*;</code></td><td>Imports all types in that package (not sub-packages)</td></tr>
+<tr><td>Static import</td><td><code>import static java.lang.Math.max;</code></td><td>Use a static member without the class name</td></tr>
+<tr><td>No import needed</td><td><code>String</code>, same-package classes</td><td><code>java.lang</code> and the current package are always visible</td></tr></table>
+<div class="callout warn"><b>Spring connection:</b> component scanning starts from the package of the class annotated with <code>@SpringBootApplication</code> and includes its sub-packages. A <code>@Service</code> placed in <code>com.other.service</code> will not be discovered by an application in <code>com.example.demo</code>, which leads to errors such as “required a bean of type … that could not be found”.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.util.List;                 // single-type import
+import java.time.*;                    // wildcard import: LocalDate, LocalTime, ...
+import static java.lang.Math.max;      // static import
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; layers = List.of("controller", "service", "repository");
+        java.util.Set&lt;String&gt; unique = new java.util.HashSet&lt;&gt;(layers); // fully qualified, no import
+        LocalDate today = LocalDate.now();
+        System.out.println("Layers: " + layers);
+        System.out.println("Unique count: " + unique.size());
+        System.out.println("Larger value: " + max(10, 25));
+        System.out.println("Today: " + today);
+        String note = "String needs no import because it lives in java.lang";
+        System.out.println(note);
+    }
+}</code></pre></div></section>
+
+<section class="section" id="equality"><h2>10. equals(), hashCode() and toString()</h2><p>For objects, <code>==</code> checks whether two references point to the <em>same</em> object. <code>equals()</code> checks whether two objects are <em>logically</em> equal. Hash-based collections such as <code>HashSet</code> and <code>HashMap</code> rely on both <code>hashCode()</code> and <code>equals()</code>.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>String a = new String("Arun");
+String b = new String("Arun");
+
+System.out.println(a == b);       // false: different objects
+System.out.println(a.equals(b));  // true: same characters</code></pre>
+<table><tr><th>Rule (the equals/hashCode contract)</th><th>Why it matters</th></tr>
+<tr><td>If <code>a.equals(b)</code> is true, <code>a.hashCode()</code> must equal <code>b.hashCode()</code></td><td>Otherwise HashSet/HashMap may store duplicates or fail to find keys</td></tr>
+<tr><td>Override <code>equals</code> and <code>hashCode</code> together</td><td>Overriding only one breaks the contract</td></tr>
+<tr><td>Base equality on stable, identifying fields</td><td>Changing a field used in <code>hashCode</code> after insertion can “lose” the object inside a set</td></tr>
+<tr><td>Override <code>toString()</code> for readable output</td><td>Makes logs and debugging far easier than <code>User@6d06d69c</code></td></tr></table>
+<div class="callout good"><b>Spring connection:</b> records generate <code>equals</code>, <code>hashCode</code> and <code>toString</code> automatically, which is one reason they suit DTOs. Persistence entities need more care; that is covered when JPA is introduced.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.util.*;
+
+class User {
+    private final String email;
+    private final String name;
+    User(String email, String name) { this.email = email; this.name = name; }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof User user)) return false;
+        return email.equalsIgnoreCase(user.email);        // identity = email
+    }
+    @Override
+    public int hashCode() { return Objects.hash(email.toLowerCase()); }
+    @Override
+    public String toString() { return "User{email='" + email + "', name='" + name + "'}"; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        User first = new User("arun@example.com", "Arun");
+        User duplicate = new User("ARUN@example.com", "Arun K");
+        System.out.println(first == duplicate);         // false
+        System.out.println(first.equals(duplicate));    // true
+        Set&lt;User&gt; users = new HashSet&lt;&gt;();
+        users.add(first);
+        users.add(duplicate);                            // ignored: logically equal
+        System.out.println(users.size() + " user(s): " + users);
+    }
+}</code></pre></div></section>
+
+<section class="section" id="collections"><h2>11. Collections and Generics</h2><p>Spring APIs frequently return collections of entities or DTOs. Generics make the element type explicit and help the compiler catch type errors.</p>
+<table><tr><th>Type</th><th>Purpose</th><th>Common implementation</th></tr><tr><td><code>List&lt;T&gt;</code></td><td>Ordered collection; duplicates allowed</td><td><code>ArrayList&lt;&gt;</code></td></tr><tr><td><code>Set&lt;T&gt;</code></td><td>Unique elements</td><td><code>HashSet&lt;&gt;</code></td></tr><tr><td><code>Map&lt;K,V&gt;</code></td><td>Key-value pairs</td><td><code>HashMap&lt;&gt;</code></td></tr><tr><td><code>Queue&lt;T&gt;</code></td><td>Elements awaiting processing</td><td><code>ArrayDeque&lt;&gt;</code></td></tr></table>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>List<String> names = new ArrayList<>();
+names.add("Arun");
+names.add("Meena");
+
+Map<Integer, String> users = new HashMap<>();
+users.put(101, "Arun");
+
+List<User> findAll();</code></pre>
+<p><b>Generics:</b> <code>T</code>, <code>E</code>, <code>K</code> and <code>V</code> are conventional type-parameter names. For example, <code>List&lt;User&gt;</code> is a list whose elements are User objects.</p>
+<div class="callout">Spring connection: controller methods often return <code>List&lt;UserResponse&gt;</code>; repositories and services use typed collections too.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.util.*;
+class Student {
+    private final int id;
+    private final String name;
+    Student(int id, String name) { this.id = id; this.name = name; }
+    public int getId() { return id; }
+    @Override public String toString() { return id + " - " + name; }
+}
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Student&gt; students = new ArrayList&lt;&gt;(); // ordered, duplicates allowed
+        students.add(new Student(101, "Arun"));
+        students.add(new Student(102, "Meena"));
+        Set&lt;String&gt; skills = new HashSet&lt;&gt;();        // unique values
+        skills.add("Java"); skills.add("Java"); skills.add("SQL");
+        Map&lt;Integer, Student&gt; byId = new HashMap&lt;&gt;(); // key-value lookup
+        for (Student student : students) byId.put(student.getId(), student);
+        System.out.println("Students: " + students);
+        System.out.println("Unique skills: " + skills);
+        System.out.println("Student 101: " + byId.get(101));
+    }
+}</code></pre></div></section>
+
+<section class="section" id="exceptions"><h2>12. Exception handling</h2><p>An exception represents an abnormal condition during program execution. Understand <code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code>, <code>throws</code>, and custom exceptions.</p>
+<div class="grid"><div class="tile"><b>Checked exception</b>Compiler requires handling or declaration for checked exception types, e.g. <code>IOException</code>.</div><div class="tile"><b>Unchecked exception</b>Subclasses of <code>RuntimeException</code>; compiler does not require explicit handling, e.g. <code>IllegalArgumentException</code>.</div></div>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public User findById(int id) {
+    if (id <= 0) {
+        throw new IllegalArgumentException("Invalid id");
+    }
+    // lookup user
+    return user;
+}</code></pre>
+<h3>Custom exception</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class UserNotFoundException
+        extends RuntimeException {
+    public UserNotFoundException(String message) {
+        super(message);
+    }
+}</code></pre>
+<div class="callout good">Spring connection: custom exceptions can be translated into consistent HTTP error responses using <code>@RestControllerAdvice</code> and <code>@ExceptionHandler</code>.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+class UserNotFoundException extends RuntimeException {
+    UserNotFoundException(String message) { super(message); }
+}
+class UserService {
+    public String findUser(int id) {
+        if (id &lt;= 0) throw new IllegalArgumentException("Id must be positive");
+        if (id != 101) throw new UserNotFoundException("User " + id + " not found");
+        return "Arun";
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        UserService service = new UserService();
+        try {
+            System.out.println(service.findUser(999));
+        } catch (UserNotFoundException ex) {
+            System.out.println("Not found: " + ex.getMessage());
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Invalid input: " + ex.getMessage());
+        } finally {
+            System.out.println("Lookup completed");
+        }
+    }
+}</code></pre></div></section>
+
+<section class="section" id="annotations"><h2>13. Annotations</h2><p>An annotation adds metadata to a class, method, field, parameter or other program element. By itself, an annotation does not automatically execute the annotated method. A framework or tool reads the metadata and applies behaviour.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>@Override
+public String toString() {
+    return "User";
+}
+
+@SuppressWarnings("unchecked")
+void process() { }</code></pre>
+<p><code>@Override</code> tells the compiler that a method is intended to override a parent method. Spring annotations such as <code>@Service</code>, <code>@RestController</code> and <code>@GetMapping</code> are metadata that Spring interprets.</p>
+<div class="callout warn">Do not confuse an annotation with a method call. <code>@GetMapping</code> is not a Java keyword; it is an annotation provided by Spring.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.lang.annotation.*;
+import java.lang.reflect.Method;
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Audited { String action(); }
+class UserOperations {
+    @Audited(action = "CREATE_USER")
+    public void createUser() { System.out.println("User created"); }
+    @Override
+    public String toString() { return "UserOperations"; }
+}
+public class Main {
+    public static void main(String[] args) throws Exception {
+        UserOperations operations = new UserOperations();
+        operations.createUser();
+        Method method = UserOperations.class.getMethod("createUser");
+        Audited metadata = method.getAnnotation(Audited.class);
+        System.out.println("Annotation action: " + metadata.action());
+    }
+}</code></pre></div></section>
+
+<section class="section" id="reflection"><h2>14. Reflection (how annotations actually work)</h2><p>Spring finds classes, reads annotations and calls constructors at runtime using <b>reflection</b>: inspecting and invoking code without knowing the class at compile time. Students do not need to write reflection daily, but they must understand that <code>@Service</code> or <code>@GetMapping</code> does nothing by itself; a framework reads it.</p><div class="complete-example"><h3>Complete runnable example — Main.java</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java  (Java 16+)
+import java.lang.annotation.*;
+import java.lang.reflect.*;
+
+@Retention(RetentionPolicy.RUNTIME)      // keep annotation visible at runtime
+@Target(ElementType.TYPE)
+@interface Component { String value() default ""; }
+
+@Component("greeter")
+class Greeter {
+    public Greeter() {}
+    public String hello() { return "Hello from a reflectively created object"; }
+}
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Class&lt;?&gt; type = Class.forName("Greeter");                  // find a class by name
+        Component c = type.getAnnotation(Component.class);          // read the annotation
+        System.out.println("Bean name: " + c.value());
+        Object bean = type.getDeclaredConstructor().newInstance();  // create the object
+        Method m = type.getMethod("hello");
+        System.out.println(m.invoke(bean));                         // call a method
+        for (Method each : type.getDeclaredMethods()) System.out.println("Method: " + each.getName());
+    }
+}</code></pre></div><div class="callout">Spring connection: component scanning, <code>@Autowired</code> injection and JSON (Jackson) mapping all rely on this mechanism.</div></section>
+
+<section class="section" id="enum"><h2>15. Enums</h2><p>An enum represents a fixed set of constants. It is safer and clearer than scattering status strings throughout the code.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public enum UserStatus {
+    ACTIVE,
+    INACTIVE,
+    BLOCKED
+}
+
+UserStatus status = UserStatus.ACTIVE;</code></pre>
+<p>Enums can also have fields, constructors and methods. Their constructors are not called directly with <code>new</code>.</p>
+<div class="callout">Spring connection: use enums for controlled values such as order status, account status or user roles. Decide carefully how enum values are stored and exposed in APIs.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+ enum UserStatus { ACTIVE, INACTIVE, BLOCKED }
+class User {
+    private final String name;
+    private UserStatus status;
+    User(String name, UserStatus status) { this.name = name; this.status = status; }
+    public void setStatus(UserStatus status) { this.status = status; }
+    public void printDetails() {
+        System.out.println(name + " is " + status);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        User user = new User("Arun", UserStatus.ACTIVE);
+        user.printDetails();
+        user.setStatus(UserStatus.BLOCKED);
+        user.printDetails();
+        for (UserStatus status : UserStatus.values()) System.out.println(status);
+    }
+}</code></pre></div></section>
+
+<section class="section" id="records"><h2>16. Records</h2><p>A record is a concise class form intended primarily to carry data. It automatically provides a canonical constructor, component accessors, <code>equals()</code>, <code>hashCode()</code> and <code>toString()</code>.</p>
+<div class="tabs"><button class="tab active" data-group="record" data-target="recordClass">Traditional class</button><button class="tab" data-group="record" data-target="recordRecord">Record</button></div>
+<div class="tab-panel active" id="recordClass"><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class UserResponse {
+    private final int id;
+    private final String name;
+
+    public UserResponse(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+}</code></pre></div>
+<div class="tab-panel" id="recordRecord"><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public record UserResponse(
+    int id,
+    String name
+) {}</code></pre></div>
+<h3>Using a record</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>UserResponse response =
+    new UserResponse(101, "Arun");
+
+System.out.println(response.id());
+System.out.println(response.name());</code></pre>
+<table><tr><th>Traditional class</th><th>Record</th></tr><tr><td><code>getName()</code></td><td><code>name()</code></td></tr><tr><td>May have mutable fields</td><td>Component fields are final</td></tr><tr><td>Boilerplate often written manually</td><td>Common data methods generated</td></tr></table>
+<div class="callout warn"><b>Shallowly immutable:</b> a record's component references cannot be reassigned, but a mutable object referenced by a component may still change. Use defensive copies where needed.</div>
+<h3>Validation with a compact constructor</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public record CreateUserRequest(
+    String name,
+    String email
+) {
+    public CreateUserRequest {
+        name = name.trim();
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("Name required");
+        }
+    }
+}</code></pre>
+<div class="callout good"><b>Spring Boot use:</b> records are excellent candidates for request and response DTOs. Jackson in a compatible Spring Boot setup can deserialize JSON into records. Records are generally not used as regular JPA entities.</div>
+<p class="muted">Records became a permanent Java feature in Java 16 (previewed in Java 14).</p>
+<div class="complete-example"><h3>Complete runnable example — Main.java (Java 16+)</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+public class Main {
+    // Record components become private final fields with accessors
+    public record UserResponse(int id, String name, String email) {
+        public UserResponse {
+            if (id &lt;= 0) throw new IllegalArgumentException("Invalid id");
+            name = name.trim();
+        }
+        public boolean hasValidEmail() { return email != null &amp;&amp; email.contains("@"); }
+    }
+    public static void main(String[] args) {
+        UserResponse response = new UserResponse(101, " Arun ", "arun@example.com");
+        System.out.println(response.id());
+        System.out.println(response.name());
+        System.out.println(response.hasValidEmail());
+        System.out.println(response); // generated toString()
+    }
+}</code></pre></div></section>
+
+<section class="section" id="functional"><h2>17. Functional interfaces and method references</h2><p>A functional interface has exactly one abstract method, so a lambda or method reference can implement it. Lambdas in Optional, Streams and Spring APIs are all implementations of functional interfaces from <code>java.util.function</code>.</p>
+<h3>From anonymous class to lambda to method reference</h3><p>This section comes <b>before</b> lambdas, Streams and Optional because all three simply plug behaviour into a functional interface.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>Predicate&lt;String&gt; p1 = new Predicate&lt;String&gt;() {      // 1. anonymous class (old style)
+    @Override public boolean test(String s) { return s.isEmpty(); }
+};
+Predicate&lt;String&gt; p2 = s -&gt; s.isEmpty();               // 2. lambda: (parameters) -&gt; expression
+Predicate&lt;String&gt; p3 = String::isEmpty;                // 3. method reference
+Supplier&lt;String&gt; sup = () -&gt; "Guest";                  // no parameters: () -&gt; value
+Function&lt;String,Integer&gt; len = s -&gt; { return s.length(); };  // block body needs return</code></pre><table><tr><th>Interface</th><th>Method</th><th>Shape</th><th>Typical use</th></tr>
+<tr><td><code>Supplier&lt;T&gt;</code></td><td><code>get()</code></td><td>() → T</td><td><code>orElseThrow(() -&gt; new NotFoundException(...))</code></td></tr>
+<tr><td><code>Consumer&lt;T&gt;</code></td><td><code>accept(T)</code></td><td>T → void</td><td><code>forEach(user -&gt; log(user))</code></td></tr>
+<tr><td><code>Function&lt;T,R&gt;</code></td><td><code>apply(T)</code></td><td>T → R</td><td><code>map(UserMapper::toResponse)</code></td></tr>
+<tr><td><code>Predicate&lt;T&gt;</code></td><td><code>test(T)</code></td><td>T → boolean</td><td><code>filter(user -&gt; user.isActive())</code></td></tr>
+<tr><td><code>BiFunction&lt;T,U,R&gt;</code></td><td><code>apply(T,U)</code></td><td>(T,U) → R</td><td>Combining two values</td></tr></table>
+<h3>Method reference forms</h3>
+<table><tr><th>Form</th><th>Example</th><th>Equivalent lambda</th></tr>
+<tr><td>Static method</td><td><code>Integer::parseInt</code></td><td><code>s -&gt; Integer.parseInt(s)</code></td></tr>
+<tr><td>Instance method of a particular object</td><td><code>System.out::println</code></td><td><code>x -&gt; System.out.println(x)</code></td></tr>
+<tr><td>Instance method of an arbitrary object</td><td><code>String::toUpperCase</code></td><td><code>s -&gt; s.toUpperCase()</code></td></tr>
+<tr><td>Constructor</td><td><code>ArrayList::new</code></td><td><code>() -&gt; new ArrayList&lt;&gt;()</code></td></tr></table>
+<div class="callout">Spring connection: service code such as <code>users.stream().map(UserMapper::toResponse).toList()</code> and <code>repository.findById(id).orElseThrow(() -&gt; ...)</code> is everyday functional-interface usage.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java (Java 16+)</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.util.*;
+import java.util.function.*;
+
+public class Main {
+    record User(String name, String email, boolean active) {}
+    record UserResponse(String name) {
+        static UserResponse from(User user) { return new UserResponse(user.name()); }
+    }
+
+    public static void main(String[] args) {
+        Predicate&lt;User&gt; isActive = User::active;                       // method reference
+        Predicate&lt;String&gt; looksLikeEmail = s -&gt; s.contains("@");       // lambda
+        Function&lt;User, UserResponse&gt; toResponse = UserResponse::from;  // static method ref
+        Supplier&lt;List&lt;User&gt;&gt; emptyList = ArrayList::new;               // constructor ref
+        Consumer&lt;Object&gt; printer = System.out::println;
+
+        List&lt;User&gt; users = List.of(
+            new User("Arun", "arun@example.com", true),
+            new User("Meena", "meena-at-example", true),
+            new User("Bala", "bala@example.com", false));
+
+        List&lt;UserResponse&gt; result = users.stream()
+            .filter(isActive)
+            .filter(u -&gt; looksLikeEmail.test(u.email()))
+            .map(toResponse)
+            .toList();
+        result.forEach(printer);
+        printer.accept("Fallback list size: " + emptyList.get().size());
+    }
+}</code></pre></div></section>
+
+<section class="section" id="streams"><h2>18. Lambda expressions and Streams</h2><div class="callout warn"><b>Before this:</b> complete the previous section on functional interfaces. Every lambda below implements <code>Predicate</code>, <code>Function</code>, <code>Consumer</code> or <code>Supplier</code>.</div><p>A lambda is a concise way to provide behaviour, often for a functional interface. A Stream processes a sequence of elements through operations such as filter, map and collect.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>List<String> names =
+    List.of("Arun", "Anu", "Bala", "Ajay");
+
+List<String> result = names.stream()
+    .filter(name -> name.startsWith("A"))
+    .map(String::toUpperCase)
+    .toList();
+
+System.out.println(result); // [ARUN, ANU, AJAY]</code></pre>
+<table><tr><th>Operation</th><th>Purpose</th></tr><tr><td><code>filter()</code></td><td>Keep elements matching a condition</td></tr><tr><td><code>map()</code></td><td>Transform each element</td></tr><tr><td><code>sorted()</code></td><td>Sort elements</td></tr><tr><td><code>distinct()</code></td><td>Remove duplicates</td></tr><tr><td><code>toList()</code></td><td>Collect results into a list (Java 16+)</td></tr><tr><td><code>forEach()</code></td><td>Perform an action for each element</td></tr></table>
+<div class="callout">Spring connection: services often filter, transform or map data before returning a response DTO. Understand intermediate operations (such as <code>filter</code>/<code>map</code>) and terminal operations (such as <code>toList</code>/<code>forEach</code>).</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run with Java 16+: javac Main.java &amp;&amp; java Main
+import java.util.List;
+class Student {
+    private final String name;
+    private final int marks;
+    Student(String name, int marks) { this.name = name; this.marks = marks; }
+    public String getName() { return name; }
+    public int getMarks() { return marks; }
+}
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Student&gt; students = List.of(
+            new Student("Arun", 82), new Student("Meena", 91),
+            new Student("Bala", 45), new Student("Anu", 76)
+        );
+        List&lt;String&gt; toppers = students.stream()
+            .filter(student -&gt; student.getMarks() &gt;= 75) // filter
+            .map(Student::getName)                       // map
+            .sorted()                                    // sort
+            .toList();                                   // terminal operation
+        System.out.println(toppers);
+        students.forEach(s -&gt; System.out.println(s.getName() + ": " + s.getMarks()));
+    }
+}</code></pre></div></section>
+
+<section class="section" id="optional"><h2>19. Optional</h2><div class="callout warn"><b>Before this:</b> Optional methods such as <code>orElseGet</code>, <code>orElseThrow</code>, <code>map</code> and <code>ifPresent</code> take lambdas, which implement <code>Supplier</code>, <code>Function</code> and <code>Consumer</code>. Study functional interfaces and lambdas first.</div><p><code>Optional&lt;T&gt;</code> represents a value that may or may not be present. It can make absence explicit, especially in lookup operations.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>Optional<User> result = repository.findById(id);
+
+User user = result.orElseThrow(
+    () -> new UserNotFoundException("User not found")
+);</code></pre>
+<ul><li><code>isPresent()</code> checks whether a value exists.</li><li><code>orElse(defaultValue)</code> supplies a fallback value.</li><li><code>orElseGet(supplier)</code> takes a <code>Supplier&lt;T&gt;</code> and calls it only when the Optional is empty. Prefer it over <code>orElse(...)</code> when the fallback is expensive (a database call, object creation).</li><li><code>orElseThrow()</code> throws if empty; an overload accepts an exception supplier.</li><li><code>map()</code> transforms a present value.</li></ul>
+<h3>orElse vs orElseGet</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>String a = Optional.of("Arun").orElse(loadDefault());      // loadDefault() STILL runs
+String b = Optional.of("Arun").orElseGet(() -&gt; loadDefault()); // Supplier NOT called: value present
+String c = Optional.&lt;String&gt;empty().orElseGet(() -&gt; "Guest");  // Supplier called -&gt; "Guest"</code></pre><div class="callout warn">Avoid blindly calling <code>get()</code>. Prefer methods that explicitly handle the empty case. Optional is generally most useful as a return type, not as a field in every class or as a replacement for every nullable value.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.util.Optional;
+class User {
+    private final int id;
+    private final String name;
+    User(int id, String name) { this.id = id; this.name = name; }
+    public String getName() { return name; }
+}
+class UserRepository {
+    public Optional&lt;User&gt; findById(int id) {
+        if (id == 101) return Optional.of(new User(101, "Arun"));
+        return Optional.empty();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        UserRepository repository = new UserRepository();
+        User user = repository.findById(101)
+            .orElseThrow(() -&gt; new IllegalStateException("User not found"));
+        System.out.println(user.getName());
+        String displayName = repository.findById(999)
+            .map(User::getName)
+            .orElse("Guest");
+        System.out.println(displayName);
+
+        // orElse evaluates its argument eagerly; orElseGet takes a Supplier and runs it lazily
+        String eager = repository.findById(101).map(User::getName).orElse(defaultName("orElse"));
+        String lazy  = repository.findById(101).map(User::getName).orElseGet(() -&gt; defaultName("orElseGet"));
+        String fallback = repository.findById(999).map(User::getName).orElseGet(() -&gt; defaultName("orElseGet"));
+        System.out.println(eager + " " + lazy + " " + fallback);
+    }
+    static String defaultName(String caller) {
+        System.out.println("defaultName() called from " + caller);
+        return "Guest";
+    }
+}</code></pre></div></section>
+
+<section class="section" id="datetime"><h2>20. Date and Time API</h2><p>Know the modern <code>java.time</code> types rather than relying on the older <code>Date</code> and <code>Calendar</code> APIs for new code.</p>
+<table><tr><th>Type</th><th>Represents</th><th>Example</th></tr><tr><td><code>LocalDate</code></td><td>Date without time or timezone</td><td>2026-12-02</td></tr><tr><td><code>LocalTime</code></td><td>Time without date or timezone</td><td>14:30</td></tr><tr><td><code>LocalDateTime</code></td><td>Date and time without timezone</td><td>2026-12-02T14:30</td></tr><tr><td><code>Instant</code></td><td>Point on the UTC timeline</td><td>Timestamp</td></tr><tr><td><code>OffsetDateTime</code></td><td>Date/time with UTC offset</td><td>2026-12-02T14:30+05:30</td></tr></table>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>LocalDate today = LocalDate.now();
+LocalDate joiningDate = LocalDate.of(2026, 7, 1);
+
+if (joiningDate.isBefore(today)) {
+    System.out.println("Joining date has passed");
+}</code></pre>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+public class Main {
+    public static void main(String[] args) {
+        LocalDate today = LocalDate.now();
+        LocalDate joiningDate = LocalDate.of(2026, 7, 1);
+        LocalTime currentTime = LocalTime.now();
+        LocalDateTime meeting = LocalDateTime.of(2026, 12, 10, 10, 30);
+        OffsetDateTime indiaTime = OffsetDateTime.now(ZoneId.of("Asia/Kolkata"));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        System.out.println("Today: " + today.format(formatter));
+        System.out.println("Joining date passed: " + joiningDate.isBefore(today));
+        System.out.println("Time: " + currentTime);
+        System.out.println("Meeting: " + meeting);
+        System.out.println("India offset time: " + indiaTime);
+    }
+}</code></pre></div></section>
+
+<section class="section" id="json"><h2>21. JSON and Java object basics</h2><p>Spring Boot REST APIs commonly exchange JSON. Students should understand that JSON keys map to Java object properties or record components through a JSON library such as Jackson.</p>
+<div class="grid"><div class="tile"><b>JSON object</b><pre><code>{
+  "name": "Arun",
+  "age": 22
+}</code></pre></div><div class="tile"><b>Java record</b><pre><code>public record StudentRequest(
+    String name,
+    int age
+) {}</code></pre></div></div>
+<p>Understand basic JSON types: string, number, boolean, null, array and object. Also understand that JSON is a data format, not a Java class or database.</p>
+<div class="callout">Spring connection: <code>@RequestBody</code> asks Spring to read the request body and convert it into a Java object; response handling commonly converts Java objects back to JSON.</div>
+<div class="complete-example"><h3>Complete Spring Boot example — application, DTO and controller</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// File 1: SpringBootUserApplication.java
+package com.example.demo;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@SpringBootApplication
+public class SpringBootUserApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(SpringBootUserApplication.class, args);
+    }
+}
+
+// File 2: StudentRequest.java
+package com.example.demo;
+public record StudentRequest(String name, int age) {}
+
+// File 3: StudentController.java
+package com.example.demo;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+@RestController
+@RequestMapping("/students")
+public class StudentController {
+    @PostMapping
+    public ResponseEntity&lt;StudentRequest&gt; create(@RequestBody StudentRequest request) {
+        // Spring/Jackson converts incoming JSON into the record
+        return ResponseEntity.ok(request);
+    }
+}
+
+// POST /students with Content-Type: application/json
+// Request body: { "name": "Arun", "age": 22 }
+// Response body: { "name": "Arun", "age": 22 }
+// Requires a Spring Boot project with spring-boot-starter-web.</code></pre></div></section>
+
+<section class="section" id="di"><h2>22. Dependency injection by hand</h2><p>Dependency Injection (DI) means an object receives its collaborators instead of creating them. Spring is essentially an automatic version of the wiring done in <code>main</code> below, so students should write it manually once.</p><div class="complete-example"><h3>Complete runnable example — Main.java</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+interface UserRepository { String findNameById(int id); }
+
+class InMemoryUserRepository implements UserRepository {
+    public String findNameById(int id) { return id == 1 ? "Arun" : "Unknown"; }
+}
+class UserService {
+    private final UserRepository repository;              // depends on the interface
+    UserService(UserRepository repository) {              // constructor injection
+        this.repository = repository;
+    }
+    public String greet(int id) { return "Hello, " + repository.findNameById(id); }
+}
+class UserController {
+    private final UserService service;
+    UserController(UserService service) { this.service = service; }
+    public String handle(int id) { return service.greet(id); }
+}
+public class Main {
+    public static void main(String[] args) {
+        // Manual wiring: this is the job Spring's IoC container does for you
+        UserRepository repository = new InMemoryUserRepository();
+        UserService service = new UserService(repository);
+        UserController controller = new UserController(service);
+        System.out.println(controller.handle(1));
+
+        // Easy to test: inject a fake
+        UserService testService = new UserService(id -&gt; "TestUser");
+        System.out.println(testService.greet(99));
+    }
+}</code></pre></div><div class="callout good"><b>Spring connection:</b> the same code becomes <code>@Repository</code>, <code>@Service</code> and <code>@RestController</code>; Spring creates and injects the beans through constructors.</div></section>
+
+<section class="section" id="build"><h2>23. Maven, Gradle and Git basics</h2><p>Spring Boot projects are built with Maven or Gradle and are normally kept in Git. Students should be able to read these files and run the common commands.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>&lt;!-- pom.xml (Maven): dependencies are downloaded and added to the classpath --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
+
+mvn clean package        # compile, test, build the JAR in target/
+mvn test                 # run unit tests only
+./gradlew build          # Gradle equivalent
+
+git init &amp;&amp; git add . &amp;&amp; git commit -m "Initial commit"
+git checkout -b feature/user-api      # work on a branch
+git status / git log --oneline        # inspect state</code></pre><table><tr><th>Concept</th><th>Meaning</th></tr><tr><td>Coordinates</td><td><code>groupId:artifactId:version</code> uniquely identify a library.</td></tr><tr><td>Starter</td><td>A Spring Boot dependency that brings a curated set of libraries.</td></tr><tr><td><code>.gitignore</code></td><td>Exclude <code>target/</code>, <code>.idea/</code> and secrets from Git.</td></tr></table></section>
+
+<section class="section" id="logging"><h2>24. Logging (SLF4J)</h2><p>Professional code uses a logger instead of <code>System.out.println</code>. Spring Boot ships with SLF4J and Logback by default.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+class UserService {
+    private static final Logger log = LoggerFactory.getLogger(UserService.class);
+
+    void create(String email) {
+        log.info("Creating user {}", email);          // {} placeholder, no string concatenation
+        try { /* ... */ }
+        catch (Exception ex) { log.error("Failed to create user {}", email, ex); }
+    }
+}</code></pre><p>Know the levels: <code>TRACE &lt; DEBUG &lt; INFO &lt; WARN &lt; ERROR</code>. Never log passwords or tokens. Set levels in <code>application.properties</code>, for example <code>logging.level.com.example=DEBUG</code>.</p></section>
+
+<section class="section" id="http"><h2>25. HTTP and REST basics</h2><p>Spring Boot web applications expose REST APIs, so students must understand the request/response model before writing controllers.</p><table><tr><th>Method</th><th>Purpose</th><th>Spring annotation</th><th>Typical status</th></tr><tr><td>GET</td><td>Read data</td><td><code>@GetMapping</code></td><td>200</td></tr><tr><td>POST</td><td>Create</td><td><code>@PostMapping</code></td><td>201</td></tr><tr><td>PUT / PATCH</td><td>Replace / partially update</td><td><code>@PutMapping</code> / <code>@PatchMapping</code></td><td>200</td></tr><tr><td>DELETE</td><td>Remove</td><td><code>@DeleteMapping</code></td><td>204</td></tr></table><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>POST /api/users HTTP/1.1
+Content-Type: application/json
+
+{"name":"Arun","email":"arun@example.com"}
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"id":101,"name":"Arun","email":"arun@example.com"}</code></pre><p>Also know the status families: <b>2xx</b> success, <b>4xx</b> client error (400 bad request, 401/403 auth, 404 not found), <b>5xx</b> server error; plus path variables (<code>/users/5</code>), query parameters (<code>?page=1</code>), headers and the JSON body.</p></section>
+
+<section class="section" id="sql"><h2>26. SQL and JDBC basics</h2><p>Spring Data JPA hides SQL, but students still need to read tables, write basic queries and understand what a connection and a transaction are.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>CREATE TABLE users (id BIGINT PRIMARY KEY, name VARCHAR(50), email VARCHAR(100));
+INSERT INTO users VALUES (1, 'Arun', 'arun@example.com');
+SELECT * FROM users WHERE name LIKE 'A%' ORDER BY name;
+UPDATE users SET email = 'new@example.com' WHERE id = 1;
+DELETE FROM users WHERE id = 1;
+-- Know: primary key, foreign key, JOIN, GROUP BY, index, transaction (commit / rollback)</code></pre><div class="complete-example"><h3>Complete runnable example — Main.java (needs the H2 driver on the classpath)</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Add H2 (com.h2database:h2) to the classpath, then run Main
+import java.sql.*;
+
+public class Main {
+    public static void main(String[] args) throws SQLException {
+        try (Connection con = DriverManager.getConnection("jdbc:h2:mem:demo")) {
+            try (Statement st = con.createStatement()) {
+                st.execute("CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(50))");
+            }
+            try (PreparedStatement ps = con.prepareStatement("INSERT INTO users VALUES (?, ?)")) {
+                ps.setInt(1, 1); ps.setString(2, "Arun"); ps.executeUpdate();   // parameters prevent SQL injection
+            }
+            try (PreparedStatement ps = con.prepareStatement("SELECT name FROM users WHERE id = ?")) {
+                ps.setInt(1, 1);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) System.out.println(rs.getString("name"));
+                }
+            }
+        }   // try-with-resources closes everything automatically
+    }
+}</code></pre></div><div class="callout warn">Never build SQL by concatenating user input. Use <code>PreparedStatement</code> (or Spring Data parameters) to prevent SQL injection.</div></section>
+
+<section class="section" id="testing"><h2>27. Unit testing with JUnit and Mockito</h2><p>Spring Boot projects include JUnit 5 and Mockito through <code>spring-boot-starter-test</code>. The DI example above is exactly what makes services easy to test.</p><div class="complete-example"><h3>Complete example — UserServiceTest.java (JUnit 5 + Mockito)</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class UserServiceTest {
+    interface UserRepository { String findNameById(int id); }
+    static class UserService {
+        private final UserRepository repository;
+        UserService(UserRepository repository) { this.repository = repository; }
+        String greet(int id) { return "Hello, " + repository.findNameById(id); }
+    }
+
+    @Test
+    void greetsUserFromRepository() {
+        UserRepository repo = mock(UserRepository.class);          // fake dependency
+        when(repo.findNameById(1)).thenReturn("Arun");             // stub behaviour
+        UserService service = new UserService(repo);               // constructor injection
+
+        assertEquals("Hello, Arun", service.greet(1));             // Arrange - Act - Assert
+        verify(repo).findNameById(1);                              // interaction check
+    }
+
+    @Test
+    void throwsForInvalidInput() {
+        assertThrows(IllegalArgumentException.class, () -&gt; { throw new IllegalArgumentException(); });
+    }
+}</code></pre></div><p>Run with <code>mvn test</code>. Know <code>@Test</code>, assertions, the Arrange-Act-Assert pattern, and the difference between a unit test and an integration test (<code>@SpringBootTest</code>).</p></section>
+
+<section class="section" id="checklist"><h2>Java readiness checklist</h2><p class="muted">Tick each skill only when you can explain it and write a small example without copying.</p><div class="progress"><span id="readyBar"></span></div><p id="readyText" class="muted">0 of 27 completed</p><div class="checklist" id="readyList"></div></section>
+
+<section class="section" id="quiz"><h2>Knowledge check</h2><p class="muted">Test whether the Java foundations are clear before moving into Spring Boot.</p><div id="questions"></div><button class="primary" id="grade">Check answers</button> <button id="reset">Reset quiz</button><div class="progress"><span id="quizBar"></span></div><div id="score" aria-live="polite"></div></section>
+<section class="section"><h2>Recommended bridge into Spring Boot</h2><div class="flow"><div class="node">Java classes & interfaces</div><span class="arrow">→</span><div class="node">Constructor injection</div><span class="arrow">→</span><div class="node">Spring Beans</div><span class="arrow">→</span><div class="node">Controller / Service / Repository</div></div><p>Once students can write a small Java application using interfaces, constructors, collections, exceptions and DTO-style records, they are ready to learn how Spring manages and connects those objects.</p></section>
+</main></div><footer class="t-footer shift"><div class="f-org"><img src="data:image/png;base64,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" alt="">Triumphant Institute of Management Education Pvt. Ltd.</div><div>Java prerequisites for Spring Boot · Self-contained interactive teaching resource · © 2026 T.I.M.E.</div></footer>
+<script>
+function copyCode(btn){const t=btn.parentElement.querySelector('code').innerText;navigator.clipboard.writeText(t).then(()=>{let old=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=old,1100)}).catch(()=>btn.textContent='Select code to copy')}
+document.querySelectorAll('.tab[data-group="record"]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-group="record"]').forEach(x=>x.classList.remove('active'));document.querySelectorAll('#records .tab-panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).classList.add('active')}));
+const skills=["Verify the JDK version and run Java from the terminal", "Use variables, primitives vs wrappers, Strings, loops and methods", "Explain class vs object", "Implement encapsulation, abstraction, inheritance and polymorphism", "Write and call constructors using this", "Explain interface vs implementation", "Choose between abstract class, interface and composition", "Use encapsulation and access modifiers; explain final", "Use static constants and methods", "Organise classes into packages and use imports", "Explain == vs equals() and override hashCode()", "Choose List, Set and Map appropriately; write generic types such as List<User>", "Handle checked and unchecked exceptions", "Explain and use annotations", "Explain how reflection lets frameworks read annotations", "Create and use enums", "Create a record DTO", "Use Supplier, Function, Predicate and method references", "Write lambdas and filter/map Streams", "Use Optional (orElseGet, orElseThrow, map) without blindly calling get()", "Use java.time types and map objects to JSON", "Wire a service by hand with constructor injection", "Run Maven/Gradle commands and basic Git", "Log with SLF4J placeholders", "Explain HTTP methods, status codes and JSON bodies", "Write basic SQL and use PreparedStatement", "Write a JUnit test with a Mockito mock"];
+const ready=document.getElementById('readyList');skills.forEach((s,i)=>{let l=document.createElement('label');l.innerHTML=`<input type="checkbox"><span>${s}</span>`;let c=l.querySelector('input');c.addEventListener('change',()=>{l.classList.toggle('done',c.checked);let n=ready.querySelectorAll('input:checked').length;document.getElementById('readyBar').style.width=(n/skills.length*100)+'%';document.getElementById('readyText').textContent=n+' of '+skills.length+' completed'});ready.appendChild(l)});
+const qs=[
+['What does a constructor do?',['Returns a value','Initializes a new object','Destroys an object','Declares an interface'],1,'A constructor initializes an object when it is created.'],
+['Why is constructor injection commonly preferred in Spring?',['It hides dependencies','It makes dependencies explicit and supports final fields','It makes all methods static','It removes the need for classes'],1,'The constructor makes required dependencies explicit and easy to provide in tests.'],
+['What is the main purpose of an interface?',['Store database rows','Define a contract for implementations','Create objects directly','Replace all classes'],1,'An interface defines a contract that implementing classes fulfil.'],
+['What does List<User> express?',['A list of any object','A list whose elements are User values','A User with a list field','A database table'],1,'Generics declare the element type.'],
+['Which is an unchecked exception?',['IOException','SQLException','IllegalArgumentException','ClassNotFoundException'],2,'IllegalArgumentException extends RuntimeException.'],
+['What does a Java annotation provide?',['A database connection automatically','Metadata that tools/frameworks can interpret','A constructor','A package'],1,'Annotations provide metadata; a framework or tool determines how it is used.'],
+['Which is a good representation for a fixed set of order states?',['String concatenation','enum','ArrayList only','Optional'],1,'Enums model a defined set of constants.'],
+['What does Optional.orElseThrow() do when empty?',['Returns null','Throws an exception','Creates a new Optional','Skips execution'],1,'orElseThrow throws when no value is present.'],
+['Which Stream operation filters elements?',['map','filter','toList','forEach'],1,'filter keeps elements matching a predicate.'],
+['Which accessor is generated for a record component named email?',['getEmail()','email()','setEmail()','Email'],1,'Record component accessors use the component name.'],
+['Are records deeply immutable by default?',['Yes, always','No, shallowly immutable','No, fully mutable','Only in Spring'],1,'A referenced mutable object can still be modified unless protected.'],
+['Which Java type represents a date without a time?',['LocalTime','Instant','LocalDate','LocalDateTime'],2,'LocalDate represents a date without a time or timezone.'],
+['A @Service class is in a package outside the main application package. What usually happens?',['It is discovered anyway','It is not found by default component scanning','It becomes a controller','Maven fails to compile'],1,'Component scanning starts at the @SpringBootApplication package and its sub-packages.'],
+['If two objects are equal according to equals(), what must be true?',['They are the same reference','Their hashCode() values are equal','Their toString() values differ','Nothing'],1,'The equals/hashCode contract requires equal objects to have equal hash codes.'],
+['Which functional interface represents a condition that returns true or false?',['Supplier','Consumer','Predicate','Function'],2,'Predicate.test(T) returns a boolean.'],
+['How many classes can a Java class extend directly?',['One','Two','Unlimited','None'],0,'Java supports single class inheritance, but a class can implement many interfaces.'],
+['What is the minimum Java version for Spring Boot 3?',['Java 8','Java 11','Java 17','Java 21'],2,'Spring Boot 3.x requires Java 17 or later.'],
+['Which comes first logically: functional interfaces or Optional.orElseGet(Supplier)?',['Optional.orElseGet','Functional interfaces and lambdas','Neither','Streams only'],1,'orElseGet takes a Supplier, a functional interface, usually written as a lambda.'],
+['When does Optional.orElseGet(supplier) call the supplier?',['Always','Only when the Optional is empty','Never','Only for null'],1,'orElseGet is lazy; orElse evaluates its argument eagerly.'],
+['Which OOP pillar lets one reference type call different implementations?',['Encapsulation','Polymorphism','Abstraction','Packaging'],1,'Polymorphism chooses behaviour from the actual object at runtime.'],
+['Which OOP pillar hides internal state behind private fields and methods?',['Inheritance','Encapsulation','Overloading','Reflection'],1,'Encapsulation protects state and exposes controlled access.'],
+['Which HTTP status normally indicates a resource was created?',['200','201','404','500'],1,'201 Created is the usual response to a successful POST.'],
+['Why use PreparedStatement?',['It is shorter','It prevents SQL injection with bound parameters','It avoids connections','It creates tables'],1,'Bound parameters keep user input out of the SQL text.'],
+['What does reflection let a framework do?',['Compile faster','Inspect and invoke classes and annotations at runtime','Replace the JVM','Avoid constructors'],1,'Spring uses reflection to scan, read annotations and create beans.']
+];
+const qroot=document.getElementById('questions');
+function render(){qroot.innerHTML='';qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>${i+1}. ${q[0]}</b>${q[1].map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${v}</label>`).join('')}<div class="feedback" id="f${i}"></div>`;qroot.appendChild(d)});document.getElementById('score').textContent='';document.getElementById('quizBar').style.width='0%'}
+document.getElementById('grade').addEventListener('click',()=>{let n=0,answered=0;qs.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById('f'+i);if(a){answered++;if(+a.value===q[2]){n++;f.textContent='Correct. '+q[3];f.className='feedback right'}else{f.textContent='Not quite. Correct answer: '+q[1][q[2]]+'. '+q[3];f.className='feedback wrong'}}else{f.textContent='Not answered. Correct answer: '+q[1][q[2]]+'. '+q[3];f.className='feedback wrong'}});document.getElementById('score').innerHTML=`<h3>Score: ${n} / ${qs.length}</h3><p>${answered} of ${qs.length} answered.</p>`;document.getElementById('quizBar').style.width=(n/qs.length*100)+'%'});
+document.getElementById('reset').addEventListener('click',render);render();
+const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];window.addEventListener('scroll',()=>{let cur=sections[0]?.id;sections.forEach(s=>{if(s.getBoundingClientRect().top<130)cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))});
+</script><script>
+(()=>{const b=document.body,t=document.getElementById('tbDrawer'),bd=document.querySelector('.backdrop'),mq=matchMedia('(max-width:1023px)');
+const set=o=>{b.classList.toggle('drawer-open',o);t.setAttribute('aria-expanded',String(o))};
+set(!mq.matches);
+t.addEventListener('click',()=>set(!b.classList.contains('drawer-open')));
+bd.addEventListener('click',()=>set(false));
+mq.addEventListener('change',e=>set(!e.matches));
+document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(mq.matches)set(false)}));
+const fs=document.getElementById('tbFull');
+fs.addEventListener('click',async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){}});
+document.addEventListener('fullscreenchange',()=>{fs.querySelector('.lbl').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.getElementById('tbPrint').addEventListener('click',()=>window.print());
+})();
+</script>
+</body></html>

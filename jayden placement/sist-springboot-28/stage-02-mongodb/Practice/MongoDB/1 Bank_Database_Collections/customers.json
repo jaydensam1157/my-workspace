@@ -1,0 +1,427 @@
+[
+  {
+    "_id": "customer_id_1",
+    "name": "Aarav Sharma",
+    "email": "aaravsharma1@example.com",
+    "phone": "9137246891",
+    "address": {
+      "street": "101 Lake View Road",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1976-03-07T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_1"
+  },
+  {
+    "_id": "customer_id_2",
+    "name": "Ananya Iyer",
+    "email": "ananyaiyer2@example.com",
+    "phone": "9274493782",
+    "address": {
+      "street": "102 Lake View Road",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "postal_code": "641001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1977-05-12T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_2"
+  },
+  {
+    "_id": "customer_id_3",
+    "name": "Vikram Rao",
+    "email": "vikramrao3@example.com",
+    "phone": "9411740673",
+    "address": {
+      "street": "103 Lake View Road",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "postal_code": "625001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1978-07-17T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_3"
+  },
+  {
+    "_id": "customer_id_4",
+    "name": "Meera Nair",
+    "email": "meeranair4@example.com",
+    "phone": "9548987564",
+    "address": {
+      "street": "104 Lake View Road",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "postal_code": "620001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1979-09-21T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_4"
+  },
+  {
+    "_id": "customer_id_5",
+    "name": "Arjun Kumar",
+    "email": "arjunkumar5@example.com",
+    "phone": "9686234455",
+    "address": {
+      "street": "105 Lake View Road",
+      "city": "Salem",
+      "state": "Tamil Nadu",
+      "postal_code": "636001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1980-11-25T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_5"
+  },
+  {
+    "_id": "customer_id_6",
+    "name": "Diya Patel",
+    "email": "diyapatel6@example.com",
+    "phone": "9823481346",
+    "address": {
+      "street": "106 Lake View Road",
+      "city": "Erode",
+      "state": "Tamil Nadu",
+      "postal_code": "638001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1982-01-30T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_6"
+  },
+  {
+    "_id": "customer_id_7",
+    "name": "Rohan Das",
+    "email": "rohandas7@example.com",
+    "phone": "9960728237",
+    "address": {
+      "street": "107 Lake View Road",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postal_code": "560001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1983-04-06T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_7"
+  },
+  {
+    "_id": "customer_id_8",
+    "name": "Kavya Reddy",
+    "email": "kavyareddy8@example.com",
+    "phone": "9097975128",
+    "address": {
+      "street": "108 Lake View Road",
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "postal_code": "570001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1984-06-10T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_8"
+  },
+  {
+    "_id": "customer_id_9",
+    "name": "Aditya Menon",
+    "email": "adityamenon9@example.com",
+    "phone": "9235222019",
+    "address": {
+      "street": "109 Lake View Road",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "postal_code": "500001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1985-08-15T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_9"
+  },
+  {
+    "_id": "customer_id_10",
+    "name": "Ishita Shah",
+    "email": "ishitashah10@example.com",
+    "phone": "9372468910",
+    "address": {
+      "street": "110 Lake View Road",
+      "city": "Kochi",
+      "state": "Kerala",
+      "postal_code": "682001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1986-10-20T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_10"
+  },
+  {
+    "_id": "customer_id_11",
+    "name": "Rahul Verma",
+    "email": "rahulverma11@example.com",
+    "phone": "9509715801",
+    "address": {
+      "street": "111 Lake View Road",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "postal_code": "695001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1987-12-25T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_11"
+  },
+  {
+    "_id": "customer_id_12",
+    "name": "Priya Krishnan",
+    "email": "priyakrishnan12@example.com",
+    "phone": "9646962692",
+    "address": {
+      "street": "112 Lake View Road",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "postal_code": "400001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1989-02-28T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_12"
+  },
+  {
+    "_id": "customer_id_13",
+    "name": "Sanjay Gupta",
+    "email": "sanjaygupta13@example.com",
+    "phone": "9784209583",
+    "address": {
+      "street": "113 Lake View Road",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "postal_code": "411001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1990-05-05T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_13"
+  },
+  {
+    "_id": "customer_id_14",
+    "name": "Sneha Joshi",
+    "email": "snehajoshi14@example.com",
+    "phone": "9921456474",
+    "address": {
+      "street": "114 Lake View Road",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "postal_code": "110001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1991-07-10T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_14"
+  },
+  {
+    "_id": "customer_id_15",
+    "name": "Karthik Subramanian",
+    "email": "karthiksubramanian15@example.com",
+    "phone": "9058703365",
+    "address": {
+      "street": "115 Lake View Road",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "postal_code": "302001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1992-09-13T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_15"
+  },
+  {
+    "_id": "customer_id_16",
+    "name": "Nisha Thomas",
+    "email": "nishathomas16@example.com",
+    "phone": "9195950256",
+    "address": {
+      "street": "116 Lake View Road",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "postal_code": "380001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1993-11-18T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_16"
+  },
+  {
+    "_id": "customer_id_17",
+    "name": "Varun Kapoor",
+    "email": "varunkapoor17@example.com",
+    "phone": "9333197147",
+    "address": {
+      "street": "117 Lake View Road",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "postal_code": "700001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1995-01-23T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_17"
+  },
+  {
+    "_id": "customer_id_18",
+    "name": "Pooja Singh",
+    "email": "poojasingh18@example.com",
+    "phone": "9470444038",
+    "address": {
+      "street": "118 Lake View Road",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "postal_code": "751001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1996-03-29T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_18"
+  },
+  {
+    "_id": "customer_id_19",
+    "name": "Manoj Pillai",
+    "email": "manojpillai19@example.com",
+    "phone": "9607690929",
+    "address": {
+      "street": "119 Lake View Road",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "postal_code": "530001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1997-06-03T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_19"
+  },
+  {
+    "_id": "customer_id_20",
+    "name": "Aditi Bose",
+    "email": "aditibose20@example.com",
+    "phone": "9744937820",
+    "address": {
+      "street": "120 Lake View Road",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "postal_code": "520001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1998-08-08T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_20"
+  },
+  {
+    "_id": "customer_id_21",
+    "name": "Harish Babu",
+    "email": "harishbabu21@example.com",
+    "phone": "9882184711",
+    "address": {
+      "street": "121 Lake View Road",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "1999-10-13T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_1"
+  },
+  {
+    "_id": "customer_id_22",
+    "name": "Divya Mohan",
+    "email": "divyamohan22@example.com",
+    "phone": "9019431602",
+    "address": {
+      "street": "122 Lake View Road",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "postal_code": "641001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "2000-12-17T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_2"
+  },
+  {
+    "_id": "customer_id_23",
+    "name": "Naveen Raj",
+    "email": "naveenraj23@example.com",
+    "phone": "9156678493",
+    "address": {
+      "street": "123 Lake View Road",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "postal_code": "625001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "2002-02-21T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_3"
+  },
+  {
+    "_id": "customer_id_24",
+    "name": "Sahana Rao",
+    "email": "sahanarao24@example.com",
+    "phone": "9293925384",
+    "address": {
+      "street": "124 Lake View Road",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "postal_code": "620001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "2003-04-28T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_4"
+  },
+  {
+    "_id": "customer_id_25",
+    "name": "Gautham S",
+    "email": "gauthams25@example.com",
+    "phone": "9431172275",
+    "address": {
+      "street": "125 Lake View Road",
+      "city": "Salem",
+      "state": "Tamil Nadu",
+      "postal_code": "636001",
+      "country": "India"
+    },
+    "date_of_birth": {
+      "$date": "2004-07-02T00:00:00.000Z"
+    },
+    "branch_id": "branch_id_5"
+  }
+]

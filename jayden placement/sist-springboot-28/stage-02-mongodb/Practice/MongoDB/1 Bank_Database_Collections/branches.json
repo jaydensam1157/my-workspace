@@ -1,0 +1,402 @@
+[
+  {
+    "_id": "branch_id_1",
+    "branch_name": "Chennai Main Branch",
+    "branch_code": "BR001",
+    "address": {
+      "street": "11 Bank Street",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        76.713,
+        8.371
+      ]
+    },
+    "manager": "Alice Smith"
+  },
+  {
+    "_id": "branch_id_2",
+    "branch_name": "Coimbatore Central Branch",
+    "branch_code": "BR002",
+    "address": {
+      "street": "12 Bank Street",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "postal_code": "641001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        77.426,
+        8.742
+      ]
+    },
+    "manager": "Ravi Kumar"
+  },
+  {
+    "_id": "branch_id_3",
+    "branch_name": "Madurai Main Branch",
+    "branch_code": "BR003",
+    "address": {
+      "street": "13 Bank Street",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "postal_code": "625001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        78.139,
+        9.113
+      ]
+    },
+    "manager": "Priya Raman"
+  },
+  {
+    "_id": "branch_id_4",
+    "branch_name": "Tiruchirappalli Central Branch",
+    "branch_code": "BR004",
+    "address": {
+      "street": "14 Bank Street",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "postal_code": "620001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        78.852,
+        9.484
+      ]
+    },
+    "manager": "Suresh Menon"
+  },
+  {
+    "_id": "branch_id_5",
+    "branch_name": "Salem Main Branch",
+    "branch_code": "BR005",
+    "address": {
+      "street": "15 Bank Street",
+      "city": "Salem",
+      "state": "Tamil Nadu",
+      "postal_code": "636001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        79.565,
+        9.855
+      ]
+    },
+    "manager": "Kavitha Nair"
+  },
+  {
+    "_id": "branch_id_6",
+    "branch_name": "Erode Central Branch",
+    "branch_code": "BR006",
+    "address": {
+      "street": "16 Bank Street",
+      "city": "Erode",
+      "state": "Tamil Nadu",
+      "postal_code": "638001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        80.278,
+        10.226
+      ]
+    },
+    "manager": "Alice Smith"
+  },
+  {
+    "_id": "branch_id_7",
+    "branch_name": "Bengaluru Main Branch",
+    "branch_code": "BR007",
+    "address": {
+      "street": "17 Bank Street",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postal_code": "560001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        80.991,
+        10.597
+      ]
+    },
+    "manager": "Ravi Kumar"
+  },
+  {
+    "_id": "branch_id_8",
+    "branch_name": "Mysuru Central Branch",
+    "branch_code": "BR008",
+    "address": {
+      "street": "18 Bank Street",
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "postal_code": "570001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        81.704,
+        10.968
+      ]
+    },
+    "manager": "Priya Raman"
+  },
+  {
+    "_id": "branch_id_9",
+    "branch_name": "Hyderabad Main Branch",
+    "branch_code": "BR009",
+    "address": {
+      "street": "19 Bank Street",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "postal_code": "500001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        82.417,
+        11.339
+      ]
+    },
+    "manager": "Suresh Menon"
+  },
+  {
+    "_id": "branch_id_10",
+    "branch_name": "Kochi Central Branch",
+    "branch_code": "BR010",
+    "address": {
+      "street": "20 Bank Street",
+      "city": "Kochi",
+      "state": "Kerala",
+      "postal_code": "682001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        83.13,
+        11.71
+      ]
+    },
+    "manager": "Kavitha Nair"
+  },
+  {
+    "_id": "branch_id_11",
+    "branch_name": "Thiruvananthapuram Main Branch",
+    "branch_code": "BR011",
+    "address": {
+      "street": "21 Bank Street",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "postal_code": "695001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        83.843,
+        12.081
+      ]
+    },
+    "manager": "Alice Smith"
+  },
+  {
+    "_id": "branch_id_12",
+    "branch_name": "Mumbai Central Branch",
+    "branch_code": "BR012",
+    "address": {
+      "street": "22 Bank Street",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "postal_code": "400001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        76.556,
+        12.452
+      ]
+    },
+    "manager": "Ravi Kumar"
+  },
+  {
+    "_id": "branch_id_13",
+    "branch_name": "Pune Main Branch",
+    "branch_code": "BR013",
+    "address": {
+      "street": "23 Bank Street",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "postal_code": "411001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        77.269,
+        12.823
+      ]
+    },
+    "manager": "Priya Raman"
+  },
+  {
+    "_id": "branch_id_14",
+    "branch_name": "New Delhi Central Branch",
+    "branch_code": "BR014",
+    "address": {
+      "street": "24 Bank Street",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "postal_code": "110001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        77.982,
+        13.194
+      ]
+    },
+    "manager": "Suresh Menon"
+  },
+  {
+    "_id": "branch_id_15",
+    "branch_name": "Jaipur Main Branch",
+    "branch_code": "BR015",
+    "address": {
+      "street": "25 Bank Street",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "postal_code": "302001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        78.695,
+        13.565
+      ]
+    },
+    "manager": "Kavitha Nair"
+  },
+  {
+    "_id": "branch_id_16",
+    "branch_name": "Ahmedabad Central Branch",
+    "branch_code": "BR016",
+    "address": {
+      "street": "26 Bank Street",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "postal_code": "380001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        79.408,
+        13.936
+      ]
+    },
+    "manager": "Alice Smith"
+  },
+  {
+    "_id": "branch_id_17",
+    "branch_name": "Kolkata Main Branch",
+    "branch_code": "BR017",
+    "address": {
+      "street": "27 Bank Street",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "postal_code": "700001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        80.121,
+        14.307
+      ]
+    },
+    "manager": "Ravi Kumar"
+  },
+  {
+    "_id": "branch_id_18",
+    "branch_name": "Bhubaneswar Central Branch",
+    "branch_code": "BR018",
+    "address": {
+      "street": "28 Bank Street",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "postal_code": "751001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        80.834,
+        14.678
+      ]
+    },
+    "manager": "Priya Raman"
+  },
+  {
+    "_id": "branch_id_19",
+    "branch_name": "Visakhapatnam Main Branch",
+    "branch_code": "BR019",
+    "address": {
+      "street": "29 Bank Street",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "postal_code": "530001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        81.547,
+        15.049
+      ]
+    },
+    "manager": "Suresh Menon"
+  },
+  {
+    "_id": "branch_id_20",
+    "branch_name": "Vijayawada Central Branch",
+    "branch_code": "BR020",
+    "address": {
+      "street": "30 Bank Street",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "postal_code": "520001",
+      "country": "India"
+    },
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        82.26,
+        15.42
+      ]
+    },
+    "manager": "Kavitha Nair"
+  }
+]

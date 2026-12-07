@@ -1,0 +1,1293 @@
+[
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f701"
+    },
+    "requestNo": "REQ-2026-000001",
+    "title": "Annual licence renewal for design tools",
+    "description": "Renew 12 seats of the design suite before the October expiry.",
+    "category": "IT",
+    "priority": "MEDIUM",
+    "status": "CLOSED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-10-05T09:20:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-10-07T09:20:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": {
+          "$oid": "6744b0a1f1a2b3c4d5e6f002"
+        },
+        "name": "Ravi Kumar",
+        "role": "REVIEWER"
+      },
+      "reason": "Budget available in Q4",
+      "at": {
+        "$date": "2026-10-06T11:00:00Z"
+      }
+    },
+    "closedAt": {
+      "$date": "2026-10-13T11:05:00Z"
+    },
+    "archived": true,
+    "archivedAt": {
+      "$date": "2026-11-12T11:10:00Z"
+    },
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-05T09:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-05T09:20:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f002"
+          },
+          "name": "Ravi Kumar",
+          "role": "REVIEWER"
+        },
+        "remarks": "Budget available in Q4",
+        "at": {
+          "$date": "2026-10-06T11:00:00Z"
+        }
+      },
+      {
+        "action": "CLOSED",
+        "fromStatus": "APPROVED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": null,
+          "name": "System",
+          "role": "SYSTEM"
+        },
+        "remarks": "Auto-closed after 7 days",
+        "at": {
+          "$date": "2026-10-13T11:05:00Z"
+        }
+      },
+      {
+        "action": "ARCHIVED",
+        "fromStatus": "CLOSED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": null,
+          "name": "System",
+          "role": "SYSTEM"
+        },
+        "remarks": "Auto-archived after 30 days",
+        "at": {
+          "$date": "2026-11-12T11:10:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-10-05T09:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T11:10:00Z"
+    },
+    "version": 4
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f702"
+    },
+    "requestNo": "REQ-2026-000002",
+    "title": "Conference travel to Bengaluru",
+    "description": "Flight and two nights stay for the national HR summit.",
+    "category": "HR",
+    "priority": "LOW",
+    "status": "REJECTED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-10-20T14:10:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-10-23T14:10:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "REJECTED",
+      "by": {
+        "userId": {
+          "$oid": "6744b0a1f1a2b3c4d5e6f003"
+        },
+        "name": "Meena Iyer",
+        "role": "REVIEWER"
+      },
+      "reason": "Travel freeze until January; please resubmit next quarter",
+      "at": {
+        "$date": "2026-10-21T16:00:00Z"
+      }
+    },
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-20T14:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-20T14:10:00Z"
+        }
+      },
+      {
+        "action": "REJECTED",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f003"
+          },
+          "name": "Meena Iyer",
+          "role": "REVIEWER"
+        },
+        "remarks": "Travel freeze until January; please resubmit next quarter",
+        "at": {
+          "$date": "2026-10-21T16:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-10-20T14:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-21T16:00:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f703"
+    },
+    "requestNo": "REQ-2026-000003",
+    "title": "New laptop for data team",
+    "description": "Replace two laptops older than five years used for model training.",
+    "category": "IT",
+    "priority": "MEDIUM",
+    "status": "PENDING",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-11-28T10:00:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-30T10:00:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-27T09:30:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-28T10:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-27T09:30:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T10:00:00Z"
+    },
+    "version": 1
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f704"
+    },
+    "requestNo": "REQ-2026-000004",
+    "title": "Ergonomic chairs for support desk",
+    "description": "Six ergonomic chairs for the customer support desk on floor 2.",
+    "category": "PROCUREMENT",
+    "priority": "LOW",
+    "status": "DRAFT",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": null,
+    "submittedAt": null,
+    "sla": null,
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-28T15:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-28T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T15:40:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f705"
+    },
+    "requestNo": "REQ-2026-000005",
+    "title": "Emergency server memory upgrade",
+    "description": "Production database server is running out of memory during month-end jobs.",
+    "category": "IT",
+    "priority": "CRITICAL",
+    "status": "ESCALATED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "name": "Karthik Raj"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-26T08:00:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-26T16:00:00Z"
+      },
+      "breached": true,
+      "breachedAt": {
+        "$date": "2026-11-26T16:05:00Z"
+      }
+    },
+    "escalatedAt": {
+      "$date": "2026-11-26T16:05:00Z"
+    },
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f005"
+          },
+          "name": "Karthik Raj",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-26T07:50:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f005"
+          },
+          "name": "Karthik Raj",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-26T08:00:00Z"
+        }
+      },
+      {
+        "action": "ESCALATED",
+        "fromStatus": "PENDING",
+        "toStatus": "ESCALATED",
+        "performedBy": {
+          "userId": null,
+          "name": "System",
+          "role": "SYSTEM"
+        },
+        "remarks": "SLA exceeded: no decision within 8 hours",
+        "at": {
+          "$date": "2026-11-26T16:05:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-26T07:50:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-26T16:05:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f706"
+    },
+    "requestNo": "REQ-2026-000006",
+    "title": "Team offsite venue booking",
+    "description": "Book a venue for 25 people for the December planning offsite.",
+    "category": "GENERAL",
+    "priority": "MEDIUM",
+    "status": "APPROVED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "name": "Karthik Raj"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-10T10:15:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-12T10:15:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": {
+          "$oid": "6744b0a1f1a2b3c4d5e6f003"
+        },
+        "name": "Meena Iyer",
+        "role": "REVIEWER"
+      },
+      "reason": "Approved within the events budget",
+      "at": {
+        "$date": "2026-11-11T12:30:00Z"
+      }
+    },
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f005"
+          },
+          "name": "Karthik Raj",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-10T10:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f005"
+          },
+          "name": "Karthik Raj",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-10T10:15:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f003"
+          },
+          "name": "Meena Iyer",
+          "role": "REVIEWER"
+        },
+        "remarks": "Approved within the events budget",
+        "at": {
+          "$date": "2026-11-11T12:30:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-10T10:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T12:30:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f707"
+    },
+    "requestNo": "REQ-2026-000007",
+    "title": "Duplicate printer request",
+    "description": "Created by mistake; same as the printer request raised by facilities.",
+    "category": "PROCUREMENT",
+    "priority": "LOW",
+    "status": "DRAFT",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "name": "Karthik Raj"
+    },
+    "assignedReviewer": null,
+    "submittedAt": null,
+    "sla": null,
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": true,
+    "deletedAt": {
+      "$date": "2026-11-15T09:45:00Z"
+    },
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f005"
+          },
+          "name": "Karthik Raj",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-15T09:40:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-15T09:40:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T09:45:00Z"
+    },
+    "version": 1
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f708"
+    },
+    "requestNo": "REQ-2026-000008",
+    "title": "Vendor payment for cloud credits",
+    "description": "Advance payment to the cloud vendor to avoid service suspension.",
+    "category": "FINANCE",
+    "priority": "HIGH",
+    "status": "CLOSED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "name": "Divya Menon"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-11-02T08:30:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-03T08:30:00Z"
+      },
+      "breached": true,
+      "breachedAt": {
+        "$date": "2026-11-03T08:35:00Z"
+      }
+    },
+    "escalatedAt": {
+      "$date": "2026-11-03T08:35:00Z"
+    },
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": {
+          "$oid": "6744b0a1f1a2b3c4d5e6f001"
+        },
+        "name": "Priya Sharma",
+        "role": "ADMIN"
+      },
+      "reason": "Escalation override: payment is time critical",
+      "at": {
+        "$date": "2026-11-03T10:00:00Z"
+      }
+    },
+    "closedAt": {
+      "$date": "2026-11-04T09:00:00Z"
+    },
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f006"
+          },
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-02T08:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f006"
+          },
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-02T08:30:00Z"
+        }
+      },
+      {
+        "action": "ESCALATED",
+        "fromStatus": "PENDING",
+        "toStatus": "ESCALATED",
+        "performedBy": {
+          "userId": null,
+          "name": "System",
+          "role": "SYSTEM"
+        },
+        "remarks": "SLA exceeded: no decision within 24 hours",
+        "at": {
+          "$date": "2026-11-03T08:35:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "ESCALATED",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f001"
+          },
+          "name": "Priya Sharma",
+          "role": "ADMIN"
+        },
+        "remarks": "Escalation override: payment is time critical",
+        "at": {
+          "$date": "2026-11-03T10:00:00Z"
+        }
+      },
+      {
+        "action": "CLOSED",
+        "fromStatus": "APPROVED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f001"
+          },
+          "name": "Priya Sharma",
+          "role": "ADMIN"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-04T09:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-02T08:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-04T09:00:00Z"
+    },
+    "version": 4
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f709"
+    },
+    "requestNo": "REQ-2026-000009",
+    "title": "Payroll software integration",
+    "description": "Integrate the payroll tool with the attendance system for automatic leave sync.",
+    "category": "HR",
+    "priority": "HIGH",
+    "status": "PENDING",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "name": "Divya Menon"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-29T09:00:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-30T09:00:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f006"
+          },
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-28T16:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f006"
+          },
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-29T09:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-28T16:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T09:00:00Z"
+    },
+    "version": 1
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f710"
+    },
+    "requestNo": "REQ-2026-000010",
+    "title": "Training budget for cloud certification",
+    "description": "Exam vouchers and course access for three engineers.",
+    "category": "FINANCE",
+    "priority": "MEDIUM",
+    "status": "DRAFT",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f006"
+      },
+      "name": "Divya Menon"
+    },
+    "assignedReviewer": null,
+    "submittedAt": null,
+    "sla": null,
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f006"
+          },
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-29T11:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-29T11:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T11:20:00Z"
+    },
+    "version": 1
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f711"
+    },
+    "requestNo": "REQ-2026-000011",
+    "title": "Personal mobile reimbursement",
+    "description": "Reimbursement of a personal mobile phone purchase.",
+    "category": "FINANCE",
+    "priority": "LOW",
+    "status": "CLOSED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f007"
+      },
+      "name": "Suresh Babu"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-10-08T10:05:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-10-11T10:05:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "REJECTED",
+      "by": {
+        "userId": {
+          "$oid": "6744b0a1f1a2b3c4d5e6f002"
+        },
+        "name": "Ravi Kumar",
+        "role": "REVIEWER"
+      },
+      "reason": "Personal devices are not covered by the policy",
+      "at": {
+        "$date": "2026-10-09T09:00:00Z"
+      }
+    },
+    "closedAt": {
+      "$date": "2026-10-16T09:05:00Z"
+    },
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f007"
+          },
+          "name": "Suresh Babu",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-08T10:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f007"
+          },
+          "name": "Suresh Babu",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-08T10:05:00Z"
+        }
+      },
+      {
+        "action": "REJECTED",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f002"
+          },
+          "name": "Ravi Kumar",
+          "role": "REVIEWER"
+        },
+        "remarks": "Personal devices are not covered by the policy",
+        "at": {
+          "$date": "2026-10-09T09:00:00Z"
+        }
+      },
+      {
+        "action": "CLOSED",
+        "fromStatus": "REJECTED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": null,
+          "name": "System",
+          "role": "SYSTEM"
+        },
+        "remarks": "Auto-closed after 7 days",
+        "at": {
+          "$date": "2026-10-16T09:05:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-10-08T10:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-16T09:05:00Z"
+    },
+    "version": 3
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f712"
+    },
+    "requestNo": "REQ-2026-000012",
+    "title": "Access card for new joiner",
+    "description": "Building access card for the new analyst joining the data team.",
+    "category": "GENERAL",
+    "priority": "HIGH",
+    "status": "CLOSED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f004"
+      },
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f003"
+      },
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-05T09:05:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-06T09:05:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": {
+          "$oid": "6744b0a1f1a2b3c4d5e6f003"
+        },
+        "name": "Meena Iyer",
+        "role": "REVIEWER"
+      },
+      "reason": null,
+      "at": {
+        "$date": "2026-11-05T15:00:00Z"
+      }
+    },
+    "closedAt": {
+      "$date": "2026-11-06T10:00:00Z"
+    },
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-05T09:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f004"
+          },
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-05T09:05:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f003"
+          },
+          "name": "Meena Iyer",
+          "role": "REVIEWER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-05T15:00:00Z"
+        }
+      },
+      {
+        "action": "CLOSED",
+        "fromStatus": "APPROVED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f001"
+          },
+          "name": "Priya Sharma",
+          "role": "ADMIN"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-06T10:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-05T09:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-06T10:00:00Z"
+    },
+    "version": 3
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f713"
+    },
+    "requestNo": "REQ-2026-000013",
+    "title": "Second monitor for remote work",
+    "description": "One 24-inch monitor for working from home.",
+    "category": "IT",
+    "priority": "LOW",
+    "status": "REJECTED",
+    "createdBy": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f005"
+      },
+      "name": "Karthik Raj"
+    },
+    "assignedReviewer": {
+      "userId": {
+        "$oid": "6744b0a1f1a2b3c4d5e6f002"
+      },
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-10-25T13:10:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-10-28T13:10:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "REJECTED",
+      "by": {
+        "userId": {
+          "$oid": "6744b0a1f1a2b3c4d5e6f002"
+        },
+        "name": "Ravi Kumar",
+        "role": "REVIEWER"
+      },
+      "reason": "Use the spare monitors available with the IT desk",
+      "at": {
+        "$date": "2026-10-27T10:00:00Z"
+      }
+    },
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f005"
+          },
+          "name": "Karthik Raj",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-25T13:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f005"
+          },
+          "name": "Karthik Raj",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-25T13:10:00Z"
+        }
+      },
+      {
+        "action": "REJECTED",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "performedBy": {
+          "userId": {
+            "$oid": "6744b0a1f1a2b3c4d5e6f002"
+          },
+          "name": "Ravi Kumar",
+          "role": "REVIEWER"
+        },
+        "remarks": "Use the spare monitors available with the IT desk",
+        "at": {
+          "$date": "2026-10-27T10:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-10-25T13:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-27T10:00:00Z"
+    },
+    "version": 2
+  }
+]

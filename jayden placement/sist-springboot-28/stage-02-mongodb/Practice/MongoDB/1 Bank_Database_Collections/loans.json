@@ -1,0 +1,282 @@
+[
+  {
+    "_id": "loan_id_1",
+    "customer_id": "customer_id_1",
+    "loan_type": "Personal",
+    "amount": 67321,
+    "interest_rate": 6.95,
+    "start_date": {
+      "$date": "2022-02-19T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2025-02-18T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_2",
+    "customer_id": "customer_id_2",
+    "loan_type": "Mortgage",
+    "amount": 84642,
+    "interest_rate": 7.4,
+    "start_date": {
+      "$date": "2022-04-09T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2026-04-08T00:00:00.000Z"
+    },
+    "status": "Closed"
+  },
+  {
+    "_id": "loan_id_3",
+    "customer_id": "customer_id_3",
+    "loan_type": "Vehicle",
+    "amount": 101963,
+    "interest_rate": 7.85,
+    "start_date": {
+      "$date": "2022-05-28T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2027-05-27T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_4",
+    "customer_id": "customer_id_4",
+    "loan_type": "Education",
+    "amount": 119284,
+    "interest_rate": 8.3,
+    "start_date": {
+      "$date": "2022-07-16T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2028-07-14T00:00:00.000Z"
+    },
+    "status": "Pending"
+  },
+  {
+    "_id": "loan_id_5",
+    "customer_id": "customer_id_5",
+    "loan_type": "Business",
+    "amount": 136605,
+    "interest_rate": 8.75,
+    "start_date": {
+      "$date": "2022-09-03T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2024-09-02T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_6",
+    "customer_id": "customer_id_6",
+    "loan_type": "Personal",
+    "amount": 153926,
+    "interest_rate": 9.2,
+    "start_date": {
+      "$date": "2022-10-22T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2025-10-21T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_7",
+    "customer_id": "customer_id_7",
+    "loan_type": "Mortgage",
+    "amount": 171247,
+    "interest_rate": 6.5,
+    "start_date": {
+      "$date": "2022-12-10T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2026-12-09T00:00:00.000Z"
+    },
+    "status": "Closed"
+  },
+  {
+    "_id": "loan_id_8",
+    "customer_id": "customer_id_8",
+    "loan_type": "Vehicle",
+    "amount": 188568,
+    "interest_rate": 6.95,
+    "start_date": {
+      "$date": "2023-01-28T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2028-01-27T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_9",
+    "customer_id": "customer_id_9",
+    "loan_type": "Education",
+    "amount": 205889,
+    "interest_rate": 7.4,
+    "start_date": {
+      "$date": "2023-03-18T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2029-03-16T00:00:00.000Z"
+    },
+    "status": "Pending"
+  },
+  {
+    "_id": "loan_id_10",
+    "customer_id": "customer_id_10",
+    "loan_type": "Business",
+    "amount": 223210,
+    "interest_rate": 7.85,
+    "start_date": {
+      "$date": "2023-05-06T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2025-05-05T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_11",
+    "customer_id": "customer_id_11",
+    "loan_type": "Personal",
+    "amount": 240531,
+    "interest_rate": 8.3,
+    "start_date": {
+      "$date": "2023-06-24T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2026-06-23T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_12",
+    "customer_id": "customer_id_12",
+    "loan_type": "Mortgage",
+    "amount": 257852,
+    "interest_rate": 8.75,
+    "start_date": {
+      "$date": "2023-08-12T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2027-08-11T00:00:00.000Z"
+    },
+    "status": "Closed"
+  },
+  {
+    "_id": "loan_id_13",
+    "customer_id": "customer_id_13",
+    "loan_type": "Vehicle",
+    "amount": 275173,
+    "interest_rate": 9.2,
+    "start_date": {
+      "$date": "2023-09-30T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2028-09-28T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_14",
+    "customer_id": "customer_id_14",
+    "loan_type": "Education",
+    "amount": 292494,
+    "interest_rate": 6.5,
+    "start_date": {
+      "$date": "2023-11-18T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2029-11-16T00:00:00.000Z"
+    },
+    "status": "Pending"
+  },
+  {
+    "_id": "loan_id_15",
+    "customer_id": "customer_id_15",
+    "loan_type": "Business",
+    "amount": 309815,
+    "interest_rate": 6.95,
+    "start_date": {
+      "$date": "2024-01-06T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2026-01-05T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_16",
+    "customer_id": "customer_id_16",
+    "loan_type": "Personal",
+    "amount": 327136,
+    "interest_rate": 7.4,
+    "start_date": {
+      "$date": "2024-02-24T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2027-02-23T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_17",
+    "customer_id": "customer_id_17",
+    "loan_type": "Mortgage",
+    "amount": 344457,
+    "interest_rate": 7.85,
+    "start_date": {
+      "$date": "2024-04-13T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2028-04-12T00:00:00.000Z"
+    },
+    "status": "Closed"
+  },
+  {
+    "_id": "loan_id_18",
+    "customer_id": "customer_id_18",
+    "loan_type": "Vehicle",
+    "amount": 361778,
+    "interest_rate": 8.3,
+    "start_date": {
+      "$date": "2024-06-01T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2029-05-31T00:00:00.000Z"
+    },
+    "status": "Active"
+  },
+  {
+    "_id": "loan_id_19",
+    "customer_id": "customer_id_19",
+    "loan_type": "Education",
+    "amount": 379099,
+    "interest_rate": 8.75,
+    "start_date": {
+      "$date": "2024-07-20T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2030-07-19T00:00:00.000Z"
+    },
+    "status": "Pending"
+  },
+  {
+    "_id": "loan_id_20",
+    "customer_id": "customer_id_20",
+    "loan_type": "Business",
+    "amount": 396420,
+    "interest_rate": 9.2,
+    "start_date": {
+      "$date": "2024-09-07T00:00:00.000Z"
+    },
+    "end_date": {
+      "$date": "2026-09-07T00:00:00.000Z"
+    },
+    "status": "Active"
+  }
+]

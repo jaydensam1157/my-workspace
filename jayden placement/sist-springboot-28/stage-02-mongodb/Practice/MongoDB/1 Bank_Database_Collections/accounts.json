@@ -1,0 +1,252 @@
+[
+  {
+    "_id": "account_id_1",
+    "customer_id": "customer_id_1",
+    "branch_id": "branch_id_1",
+    "account_type": "Savings",
+    "balance": 10413.37,
+    "created_at": {
+      "$date": "2022-02-07T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_2",
+    "customer_id": "customer_id_2",
+    "branch_id": "branch_id_2",
+    "account_type": "Checking",
+    "balance": 18326.74,
+    "created_at": {
+      "$date": "2022-03-16T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_3",
+    "customer_id": "customer_id_3",
+    "branch_id": "branch_id_3",
+    "account_type": "Current",
+    "balance": 26240.11,
+    "created_at": {
+      "$date": "2022-04-22T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_4",
+    "customer_id": "customer_id_4",
+    "branch_id": "branch_id_4",
+    "account_type": "Salary",
+    "balance": 34153.48,
+    "created_at": {
+      "$date": "2022-05-29T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_5",
+    "customer_id": "customer_id_5",
+    "branch_id": "branch_id_5",
+    "account_type": "Fixed Deposit",
+    "balance": 42066.85,
+    "created_at": {
+      "$date": "2022-07-05T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_6",
+    "customer_id": "customer_id_6",
+    "branch_id": "branch_id_6",
+    "account_type": "Savings",
+    "balance": 49980.22,
+    "created_at": {
+      "$date": "2022-08-11T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_7",
+    "customer_id": "customer_id_7",
+    "branch_id": "branch_id_7",
+    "account_type": "Checking",
+    "balance": 57893.59,
+    "created_at": {
+      "$date": "2022-09-17T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_8",
+    "customer_id": "customer_id_8",
+    "branch_id": "branch_id_8",
+    "account_type": "Current",
+    "balance": 65806.96,
+    "created_at": {
+      "$date": "2022-10-24T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_9",
+    "customer_id": "customer_id_9",
+    "branch_id": "branch_id_9",
+    "account_type": "Salary",
+    "balance": 73720.33,
+    "created_at": {
+      "$date": "2022-11-30T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_10",
+    "customer_id": "customer_id_10",
+    "branch_id": "branch_id_10",
+    "account_type": "Fixed Deposit",
+    "balance": 81633.7,
+    "created_at": {
+      "$date": "2023-01-06T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_11",
+    "customer_id": "customer_id_11",
+    "branch_id": "branch_id_11",
+    "account_type": "Savings",
+    "balance": 89547.07,
+    "created_at": {
+      "$date": "2023-02-12T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_12",
+    "customer_id": "customer_id_12",
+    "branch_id": "branch_id_12",
+    "account_type": "Checking",
+    "balance": 97460.44,
+    "created_at": {
+      "$date": "2023-03-21T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_13",
+    "customer_id": "customer_id_13",
+    "branch_id": "branch_id_13",
+    "account_type": "Current",
+    "balance": 105373.81,
+    "created_at": {
+      "$date": "2023-04-27T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_14",
+    "customer_id": "customer_id_14",
+    "branch_id": "branch_id_14",
+    "account_type": "Salary",
+    "balance": 113287.18,
+    "created_at": {
+      "$date": "2023-06-03T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_15",
+    "customer_id": "customer_id_15",
+    "branch_id": "branch_id_15",
+    "account_type": "Fixed Deposit",
+    "balance": 121200.55,
+    "created_at": {
+      "$date": "2023-07-10T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_16",
+    "customer_id": "customer_id_16",
+    "branch_id": "branch_id_16",
+    "account_type": "Savings",
+    "balance": 129113.92,
+    "created_at": {
+      "$date": "2023-08-16T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_17",
+    "customer_id": "customer_id_17",
+    "branch_id": "branch_id_17",
+    "account_type": "Checking",
+    "balance": 137027.29,
+    "created_at": {
+      "$date": "2023-09-22T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_18",
+    "customer_id": "customer_id_18",
+    "branch_id": "branch_id_18",
+    "account_type": "Current",
+    "balance": 144940.66,
+    "created_at": {
+      "$date": "2023-10-29T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_19",
+    "customer_id": "customer_id_19",
+    "branch_id": "branch_id_19",
+    "account_type": "Salary",
+    "balance": 152854.03,
+    "created_at": {
+      "$date": "2023-12-05T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_20",
+    "customer_id": "customer_id_20",
+    "branch_id": "branch_id_20",
+    "account_type": "Fixed Deposit",
+    "balance": 160767.4,
+    "created_at": {
+      "$date": "2024-01-11T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_21",
+    "customer_id": "customer_id_21",
+    "branch_id": "branch_id_1",
+    "account_type": "Savings",
+    "balance": 168680.77,
+    "created_at": {
+      "$date": "2024-02-17T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_22",
+    "customer_id": "customer_id_22",
+    "branch_id": "branch_id_2",
+    "account_type": "Checking",
+    "balance": 176594.14,
+    "created_at": {
+      "$date": "2024-03-25T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_23",
+    "customer_id": "customer_id_23",
+    "branch_id": "branch_id_3",
+    "account_type": "Current",
+    "balance": 4507.51,
+    "created_at": {
+      "$date": "2024-05-01T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_24",
+    "customer_id": "customer_id_24",
+    "branch_id": "branch_id_4",
+    "account_type": "Salary",
+    "balance": 12420.88,
+    "created_at": {
+      "$date": "2024-06-07T00:00:00.000Z"
+    }
+  },
+  {
+    "_id": "account_id_25",
+    "customer_id": "customer_id_25",
+    "branch_id": "branch_id_5",
+    "account_type": "Fixed Deposit",
+    "balance": 20334.25,
+    "created_at": {
+      "$date": "2024-07-14T00:00:00.000Z"
+    }
+  }
+]
